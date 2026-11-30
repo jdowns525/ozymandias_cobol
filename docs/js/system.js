@@ -27,18 +27,19 @@
     { key: "6", name: "FUJI SIMS", note: "8 film recipes, x-trans v", url: "fuji.html", external: false, alias: ["fuji", "sims", "recipes", "film"] },
     { key: "7", name: "ZINE TEMPLATE", note: "create your own digital zine", url: "https://drive.google.com/file/d/1tuN7BKaBPHiA78ve-pesFua62NLJkPsE/view?usp=drive_link", external: true, alias: ["template", "zine template"] },
     { key: "9", name: "POEM", note: "origin of the ozymandias name.", url: "origin.html", external: false, alias: ["poem", "origin", "shelley", "ozymandias"] },
-    { key: "10", name: "INSTAGRAM", note: "@0zymanndias", url: "https://www.instagram.com/0zymanndias", external: true, alias: ["instagram", "insta", "ig"] },
+    { key: "10", name: "PHOTO IG", note: "@0zymanndias", url: "https://www.instagram.com/0zymanndias", external: true, alias: ["photo ig", "photo instagram", "instagram", "insta", "ig"] },
     { key: "11", name: "SOUNDCLOUD", note: "noises", url: "https://m.soundcloud.com/0zymanndias", external: true, alias: ["soundcloud", "music", "sc"] },
     { key: "12", name: "STRAVA", note: "rides", url: "https://strava.app.link/RF4qezfm0Wb", external: true, alias: ["strava", "rides", "cycling", "bike"] },
     { key: "13", name: "TIKTOK", note: "@0zymanndias", url: "https://www.tiktok.com/@0zymanndias?_t=ZP-904tGFoKYYw&_r=1", external: true, alias: ["tiktok", "tok", "video"] },
-    { key: "14", name: "RIVENDELL RBW", note: "archives, readers, catalogs", url: "archive.html", external: false, alias: ["rivendell", "rivendell rbw archives", "rbw archives", "riv", "rbw", "atlantis", "reader", "catalogs"] }
+    { key: "14", name: "RIVENDELL RBW", note: "archives, readers, catalogs", url: "archive.html", external: false, alias: ["rivendell", "rivendell rbw archives", "rbw archives", "riv", "rbw", "atlantis", "reader", "catalogs"] },
+    { key: "15", name: "BIKING IG", note: "@r7ndom7ccess_m3mory", url: "https://www.instagram.com/r7ndom7ccess_m3mory", external: true, alias: ["biking ig", "bike ig", "biking instagram", "r7ndom7ccess_m3mory"] }
   ];
 
   var GROUPS = [
     { title: "Talk", keys: ["0", "1"] },
     { title: "Work", keys: ["2", "3", "4", "5"] },
     { title: "Files", keys: ["6", "7", "9", "14"] },
-    { title: "Elsewhere", keys: ["10", "11", "12", "13"] }
+    { title: "Elsewhere", keys: ["10", "15", "11", "12", "13"] }
   ];
 
   function match(query) {
