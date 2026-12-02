@@ -704,6 +704,67 @@ body.lb-open {
   }
 }
 
+/* 8f. Film docs library ===================================================== */
+
+.rec--doc {
+  grid-template-columns: 6ch minmax(0, 1fr) 6ch 9ch;
+}
+
+.rec--doc[hidden],
+section.group[hidden] {
+  display: none;
+}
+
+.rec--doc .name {
+  justify-self: start;
+  overflow-wrap: anywhere;
+}
+
+.rec--doc .pg,
+.rec--doc .sz {
+  color: var(--dim);
+  text-align: right;
+}
+
+h2 .count {
+  color: var(--dim);
+  font-weight: 400;
+}
+
+.find {
+  display: flex;
+  align-items: baseline;
+  gap: 1ch;
+  margin: calc(var(--row) * 0.6) 0;
+}
+
+.find label {
+  color: var(--dim);
+}
+
+.find input {
+  flex: 1;
+  max-width: 40ch;
+  min-width: 0;
+  background: transparent;
+  color: var(--white);
+  border: 0;
+  border-bottom: 1px solid var(--dimmer);
+  font: inherit;
+  padding: 0 0.5ch;
+  border-radius: 0;
+  outline: none;
+}
+
+.find input:focus {
+  border-bottom-color: var(--green);
+}
+
+.find #shown {
+  color: var(--dim);
+  white-space: nowrap;
+}
+
 /* 9. Responsive + motion =================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -719,6 +780,7 @@ body.lb-open {
   .rec--gen,
   .rec--fz,
   .rec--kv,
+  .rec--doc,
   .rec--bld {
     display: block;
     padding: calc(var(--row) * 0.2) 0;
@@ -765,6 +827,20 @@ body.lb-open {
   .rec--fz > .mdl::before,
   .rec--bld > .mdl::before {
     content: "";
+  }
+
+  .rec--doc .name {
+    display: block;
+  }
+
+  .rec--doc .pg,
+  .rec--doc .sz {
+    display: inline;
+    text-align: left;
+  }
+
+  .rec--doc .pg:not(:empty)::after {
+    content: " · ";
   }
 
   .rec--cmt {
