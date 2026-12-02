@@ -39,8 +39,8 @@
   var GROUPS = [
     { title: "Talk", keys: ["0", "1"] },
     { title: "Work", keys: ["2", "3", "4", "5"] },
-    { title: "Files", keys: ["6", "7", "8", "9", "14"] },
-    { title: "Elsewhere", keys: ["10", "15", "11", "12", "13"] }
+    { title: "Files", keys: ["6", "7", "8", "14"] },
+    { title: "Me", keys: ["9", "10", "15", "11", "12", "13"] }
   ];
 
   function match(query) {
