@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ozymandias — Film Docs</title>
+    <meta name="description" content="A reference library of film datasheets, motion picture film data, old photography books and filter documents." />
+    <link rel="icon" href="pokeball.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/my_style.css" />
+  </head>
+
+  <body class="is-scrolling">
+    <main class="terminal">
+      <div class="status">
+        <span class="binary">FILM-DOCS / LIBRARY</span>
+        <span class="clock" id="clock">--:--:--</span>
+      </div>
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────────────
+      </div>
+
+      <p class="back"><a class="link-text" href="index.html">&lt;= MAIN MENU</a></p>
+
+      <h1 class="masthead">FILM DOCS</h1>
+      <p class="strapline">A reference library on film: 305 documents, 165.4 MB.</p>
+
+      <section class="group">
+        <h2>Collections</h2>
+        <p class="blurb">Technical documents on photographic and motion picture film. Each page has a search box. Documents open in a new tab.</p>
+        <ol>
+          <li>
+            <a class="opt" href="film-datasheets.html">
+              <span class="key">A</span><span class="name">DATASHEETS</span><span class="note">202 documents, 56.3 MB</span>
+            </a>
+          </li>
+          <li>
+            <a class="opt" href="film-motion.html">
+              <span class="key">B</span><span class="name">MOTION PICTURE</span><span class="note">79 documents, 22.4 MB</span>
+            </a>
+          </li>
+          <li>
+            <a class="opt" href="film-sims.html">
+              <span class="key">C</span><span class="name">KODAK SIMS</span><span class="note">15 documents, 6.5 MB</span>
+            </a>
+          </li>
+          <li>
+            <a class="opt" href="film-reference.html">
+              <span class="key">D</span><span class="name">REFERENCE</span><span class="note">9 documents, 80.2 MB</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <p class="credit">The documents belong to their makers (Kodak, Fujifilm, Ilford, Agfa, Konica, Rollei, Maco and others) and are kept here as reference copies. If you own one and want it taken down, email downsjosseph@gmail.com.</p>
+
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────────────
+      </div>
+      
+      <p class="keys">
+        <span><b>ESC</b> main menu</span>
+      </p>
+    </main>
+
+    <script src="js/system.js"></script>
+    <script>
+      (function () {
+        OZY.startClock(document.getElementById("clock"));
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") window.location.href = "index.html";
+        });
+      })();
+    </script>
+  </body>
+</html>
