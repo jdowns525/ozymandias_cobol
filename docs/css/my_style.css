@@ -938,6 +938,15 @@ h2 .count {
   margin: calc(var(--row) * 0.8) 0;
 }
 
+/* Motion picture list: USE and FILMS columns */
+.rec--mdoc {
+  grid-template-columns: 6ch minmax(0, 1fr) 8ch 10ch 6ch 9ch;
+}
+
+.rec--mdoc .use { color: var(--dim); }
+.rec--mdoc .use--camera { color: var(--green); }
+.rec--mdoc .fl { color: var(--dim); }
+
 /* 9. Responsive + motion =================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -949,6 +958,14 @@ h2 .count {
 
 /* Listings: below this width the columns stack into labelled lines. */
 @media (max-width: 56rem) {
+  .rec--mdoc .use,
+  .rec--mdoc .fl {
+    display: inline;
+  }
+
+  .rec--mdoc .fl::before { content: " · "; }
+  .rec--mdoc .fl::after { content: " · "; }
+
   .rec--sf {
     display: block;
     padding: calc(var(--row) * 0.3) 0;
