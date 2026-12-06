@@ -65,6 +65,7 @@
   }
 
   function open(opt) {
+    if (global.OZYTrack) global.OZYTrack("menu/" + opt.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), opt.name);
     if (opt.external) {
       window.open(opt.url, "_blank", "noopener");
     } else {
