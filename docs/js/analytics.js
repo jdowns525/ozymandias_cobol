@@ -13,13 +13,32 @@
 
   /* The home page is counted as "/" however it was reached. */
   global.goatcounter = {
+    no_onload: true,
     path: function (p) {
       return p.replace(/\/index\.html$/, "/");
     }
   };
 
+  /* A browser's home-page visit is reported once per 24 hours; every
+     other page is reported each time, as usual. */
+  var DAY = 24 * 60 * 60 * 1000;
+  function sendView() {
+    var gc = global.goatcounter;
+    if (!gc || typeof gc.count !== "function") return;
+    var home = /^\/(index\.html)?$/.test(location.pathname);
+    if (home) {
+      try {
+        var last = Number(localStorage.getItem("ozy_home_seen")) || 0;
+        if (Date.now() - last < DAY) return;
+        localStorage.setItem("ozy_home_seen", String(Date.now()));
+      } catch (e) {}
+    }
+    gc.count();
+  }
+
   var tag = document.createElement("script");
   tag.async = true;
+  tag.onload = sendView;
   tag.src = "https://gc.zgo.at/count.js";
   tag.setAttribute("data-goatcounter", base + "/count");
   document.head.appendChild(tag);
