@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ozymandias — 5263 · VISION 500T</title>
+    <meta name="description" content="VISION 500T (5263): colour negative camera film. Datasheets, facts and sources." />
+    <link rel="icon" href="../pokeball.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/my_style.css" />
+  </head>
+  <body class="is-scrolling">
+    <main class="terminal terminal--wide">
+      <div class="status">
+        <span class="binary">FILM-LIBRARY / MOTION / 5263</span>
+        <span class="clock" id="clock">--:--:--</span>
+      </div>
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      </div>
+      <p class="back"><a class="link-text" href="../film-motion.html">&lt;= MOTION PICTURE</a></p>
+
+      <h1 class="masthead">5263 · VISION 500T</h1>
+      <p class="strapline">Kodak’s datasheet calls this its lowest-contrast 500T stock.</p>
+      <section class="group report">
+        <h2>Specs</h2>
+        <div class="rec rec--kv"><span class="seq">000100</span><span class="lbl">TYPE</span><span class="val">Colour negative camera film</span></div>
+        <div class="rec rec--kv"><span class="seq">000200</span><span class="lbl">FAMILY</span><span class="val">VISION</span></div>
+        <div class="rec rec--kv"><span class="seq">000300</span><span class="lbl">SPEED</span><span class="val">EI 500 tungsten</span></div>
+        <div class="rec rec--kv"><span class="seq">000400</span><span class="lbl">PROCESS</span><span class="val">ECN-2</span></div>
+        <div class="rec rec--kv"><span class="seq">000500</span><span class="lbl">DATASHEETS DATED</span><span class="val">2002</span></div>
+        <div class="rec rec--kv"><span class="seq">000600</span><span class="lbl">STATUS</span><span class="val">Discontinued 2003</span></div>
+      </section>
+
+      <section class="group report">
+        <h2>Shot on 5263 <span class="count">0 films</span></h2>
+        <p class="blurb">No well-documented features found for this stock yet. Know one? Email downsjosseph@gmail.com with a source and it goes here.</p>
+      </section>
+
+      <section class="group report">
+        <h2>Notes &amp; processes</h2>
+        <p class="fact">&gt; It was on sale for only about a year before VISION2 replaced it. <a class="link-text" href="https://en.wikipedia.org/wiki/List_of_motion_picture_film_stocks" target="_blank" rel="noopener">[Wikipedia]</a></p>
+      </section>
+
+      <section class="group report">
+        <h2>Documents <span class="count">1</span></h2>
+        <div class="rec rec--doc rec--head" aria-hidden="true"><span class="seq">SEQ</span><span>DOCUMENT</span><span>PAGES</span><span>SIZE</span></div>
+        <div class="rec rec--doc"><span class="seq">000100</span><a class="link-text name" href="../film/motion/motion-picture/5263.pdf" target="_blank" rel="noopener">5263</a><span class="pg" data-label="PAGES">6 p</span><span class="sz" data-label="SIZE">69 KB</span></div>
+      </section>
+
+      <section class="group report">
+        <h2>Also in VISION</h2>
+        <p class="related"><a class="chip-link" href="5246.html">[5246 VISION 250D]</a> <a class="chip-link" href="5274.html">[5274 VISION 200T]</a> <a class="chip-link" href="5277.html">[5277 VISION 320T]</a> <a class="chip-link" href="5279.html">[5279 VISION 500T]</a> <a class="chip-link" href="5289.html">[5289 VISION 800T]</a> <a class="chip-link" href="7620.html">[7620 PRIMETIME 640T]</a></p>
+      </section>
+
+      <p class="pager"><a class="link-text" href="5246.html">&lt;= 5246 VISION 250D</a> <a class="link-text" href="5274.html">5274 VISION 200T =&gt;</a></p>
+
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      </div>
+      <p class="credit">Datasheets belong to Eastman Kodak and are kept here as reference copies. Film credits link to their sources; if you know of another film shot on this stock, email downsjosseph@gmail.com.</p>
+      <p class="credit">&copy; Josseph Downs 2026</p>
+      <p class="keys"><span><b>ESC</b> motion picture</span> <span><b>&larr; &rarr;</b> previous / next stock</span></p>
+    </main>
+    <script src="../js/system.js"></script>
+    <script>
+      (function () {
+        OZY.startClock(document.getElementById("clock"));
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") window.location.href = "../film-motion.html";
+          if (event.key === "ArrowLeft") window.location.href = "5246.html";
+          if (event.key === "ArrowRight") window.location.href = "5274.html";
+        });
+      })();
+    </script>
+    <script src="../js/analytics.js" defer></script>
+  </body>
+</html>
