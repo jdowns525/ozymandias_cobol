@@ -81,15 +81,14 @@
     true
   );
 
-  /* Home-page counter: unique visits to the home page since counting began.
-     One visitor counts once per session however many pages or links they use. */
+  /* Home-page counter: the site-wide total since counting began. */
   var box = document.getElementById("visitors");
   if (box) {
     var lbl = box.querySelector(".lbl");
     var num = box.querySelector("b");
     box.hidden = false;
     num.textContent = "...";
-    fetch(base + "/counter//.json", { cache: "no-store" })
+    fetch(base + "/counter/TOTAL.json", { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error("counter HTTP " + r.status);
         return r.json();
