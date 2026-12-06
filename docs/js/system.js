@@ -24,7 +24,7 @@
     { key: "4", name: "ZINE TWO", note: "print, on gumroad", url: "https://downsjo.gumroad.com/l/xjsjw?_gl=1", external: true, alias: ["zine2", "zine two"] },
     { key: "5", name: "BLOG", note: "writing, on medium", url: "https://medium.com/@downsjosseph", external: true, alias: ["blog", "writing", "medium"] },
     { key: "6", name: "FUJI SIMS", note: "8 film recipes, x-trans v", url: "fuji.html", external: false, alias: ["fuji", "sims", "recipes", "film"] },
-    { key: "7", name: "ZINE TEMPLATE", note: "create your own digital zine", url: "https://drive.google.com/file/d/1tuN7BKaBPHiA78ve-pesFua62NLJkPsE/view?usp=drive_link", external: true, alias: ["template", "zine template"] },
+    { key: "7", name: "ZINE TEMPLATE", note: "create your own digital zine", url: "zine-template.html", external: false, alias: ["template", "zine template"] },
     { key: "8", name: "FILM LIBRARY", note: "datasheets, books, filter data", url: "film.html", external: false, alias: ["film library", "film docs", "docs", "datasheets", "datasheet", "kodak", "library"] },
     { key: "9", name: "POEM", note: "origin of the ozymandias name.", url: "origin.html", external: false, alias: ["poem", "origin", "shelley", "ozymandias"] },
     { key: "10", name: "PHOTO IG", note: "@0zymanndias", url: "https://www.instagram.com/0zymanndias", external: true, alias: ["photo ig", "photo instagram", "instagram", "insta", "ig"] },
