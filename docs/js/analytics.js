@@ -81,8 +81,22 @@
     true
   );
 
-  /* Home-page counter: the site-wide total since counting began. */
+  /* Site-wide total since counting began, shown above the copyright line
+     on every page. The home page already carries the markup. */
   var box = document.getElementById("visitors");
+  if (!box) {
+    var paras = document.getElementsByTagName("p");
+    for (var i = 0; i < paras.length; i++) {
+      if (/Josseph Downs 2026/.test(paras[i].textContent)) {
+        box = document.createElement("p");
+        box.className = "credit";
+        box.id = "visitors";
+        box.innerHTML = '<span class="lbl">VISITORS</span> <b>0</b>';
+        paras[i].parentNode.insertBefore(box, paras[i]);
+        break;
+      }
+    }
+  }
   if (box) {
     var lbl = box.querySelector(".lbl");
     var num = box.querySelector("b");
