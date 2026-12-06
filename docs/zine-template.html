@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- security:start -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-mcffC7EdAw7oU1ad/z90YVpyS8+EhT2RFP2E+Wd5vlE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://ozymandias.goatcounter.com; connect-src 'self' https://ozymandias.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script src="js/guard.js"></script>
+    <!-- security:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ozymandias — Zine Template</title>
+    <meta name="description" content="Download a zine template for Apple Pages or Microsoft Word and make your own digital zine." />
+    <link rel="icon" href="pokeball.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/my_style.css" />
+  </head>
+
+  <body class="is-scrolling">
+    <main class="terminal">
+      <div class="status">
+        <span class="binary">ARCHIVE / ZINE TEMPLATE</span>
+        <span class="clock" id="clock">--:--:--</span>
+      </div>
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────────────
+      </div>
+
+      <p class="back"><a class="link-text" href="index.html">&lt;= MAIN MENU</a></p>
+
+      <h1 class="masthead">ZINE TEMPLATE</h1>
+      <p class="strapline">Make your own digital zine. Download the template for Pages or Word.</p>
+
+      <section class="group">
+        <h2>Downloads</h2>
+        <ol>
+          <li>
+            <a class="opt" href="zine/Zine-Template.template" download>
+              <span class="key">1</span><span class="name">PAGES TEMPLATE</span><span class="note">apple pages · .template · 4.1 MB</span>
+            </a>
+          </li>
+          <li>
+            <a class="opt" href="zine/Zine-Template.docx" download>
+              <span class="key">2</span><span class="name">WORD DOCUMENT</span><span class="note">microsoft word · .docx · 4.0 MB</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="group">
+        <h2>How to use it</h2>
+        <p>Pages: open the .template file on a Mac, iPhone or iPad and Pages adds it to your templates. Choose it when you create a new document.</p>
+        <p>Word: open the .docx file in Microsoft Word, then use Save As to keep your own copy before you edit.</p>
+      </section>
+
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────────────
+      </div>
+      <p class="credit">&copy; Josseph Downs 2026</p>
+      <p class="keys">
+        <span><b>ESC</b> main menu</span>
+      </p>
+    </main>
+
+    <script src="js/system.js"></script>
+    <script>
+      (function () {
+        OZY.startClock(document.getElementById("clock"));
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") window.location.href = "index.html";
+        });
+      })();
+    </script>
+      <script src="js/analytics.js" defer></script>
+  </body>
+</html>
