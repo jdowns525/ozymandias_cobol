@@ -4,7 +4,7 @@
 (function (global) {
   "use strict";
 
-  var CODE = "";
+  var CODE = "ozymandias";
 
   global.OZYTrack = function () {};
   if (!CODE) return;
