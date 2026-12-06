@@ -1,0 +1,4 @@
+Contact: https://www.instagram.com/r7ndom7ccess_m3mory
+Expires: 2027-12-06T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://ozymandias.fyi/.well-known/security.txt
