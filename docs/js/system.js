@@ -33,7 +33,7 @@
     { key: "13", name: "TIKTOK", note: "@0zymanndias", url: "https://www.tiktok.com/@0zymanndias?_t=ZP-904tGFoKYYw&_r=1", external: true, alias: ["tiktok", "tok", "video"] },
     { key: "14", name: "RIVENDELL RBW", note: "archives, readers, catalogs", url: "archive.html", external: false, alias: ["rivendell", "rivendell rbw archives", "rbw archives", "riv", "rbw", "atlantis", "reader", "catalogs"] },
     { key: "16", name: "ROAD TRIP ROUTES", note: "drivable maps, google maps files", url: "roadtrip.html", external: false, alias: ["road trip routes", "roadtrip", "road trip", "routes", "route 66", "maps", "map"] },
-    { key: "15", name: "BIKING IG", note: "@r7ndom7ccess_m3mory", url: "https://www.instagram.com/r7ndom7ccess_m3mory", external: true, alias: ["biking ig", "bike ig", "biking instagram", "r7ndom7ccess_m3mory"] }
+    { key: "15", name: "CONTACT ME", note: "@r7ndom7ccess_m3mory", url: "https://www.instagram.com/r7ndom7ccess_m3mory", external: true, alias: ["contact me", "contact", "biking ig", "bike ig", "biking instagram", "r7ndom7ccess_m3mory"] }
   ];
 
   var GROUPS = [
