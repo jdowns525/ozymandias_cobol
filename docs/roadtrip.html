@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ozymandias — Road Trip Routes</title>
+    <meta name="description" content="Drivable road trip maps, with files that open in Google Maps and Google Earth." />
+    <link rel="icon" href="pokeball.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/my_style.css" />
+  </head>
+
+  <body class="is-scrolling">
+    <main class="terminal">
+      <div class="status">
+        <span class="binary">ARCHIVE / ROAD TRIP ROUTES</span>
+        <span class="clock" id="clock">--:--:--</span>
+      </div>
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────────────
+      </div>
+
+      <p class="back"><a class="link-text" href="index.html">&lt;= MAIN MENU</a></p>
+
+      <h1 class="masthead">ROAD TRIP ROUTES</h1>
+      <p class="strapline">Drivable route maps, with files for Google Maps.</p>
+
+      <section class="group">
+        <h2>Routes</h2>
+        <ol>
+          <li>
+            <a class="opt" href="https://www.google.com/maps/d/viewer?mid=1hAlVdW6SlGCQxXpcnfkEJeVHcOKX0jY" target="_blank" rel="noopener">
+              <span class="key">1</span><span class="name">ROUTE 66</span><span class="note">google maps · map by u/FennyBlackShuck</span>
+            </a>
+          </li>
+          <li>
+            <a class="opt" href="roadtrip/Route-66.kmz" download>
+              <span class="key">2</span><span class="name">ROUTE 66 KMZ</span><span class="note">file for google maps and google earth</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────
+      </div>
+      <p class="credit">&copy; Josseph Downs 2026</p>
+      <p class="keys">
+        <span><b>ESC</b> main menu</span>
+      </p>
+    </main>
+
+    <script src="js/system.js"></script>
+    <script>
+      (function () {
+        OZY.startClock(document.getElementById("clock"));
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") window.location.href = "index.html";
+        });
+      })();
+    </script>
+      <script src="js/analytics.js" defer></script>
+  </body>
+</html>
