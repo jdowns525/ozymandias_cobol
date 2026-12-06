@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add or refresh the security meta tags on every page in docs/.
 
-GitHub Pages cannot send custom HTTP headers, so the Content Security Policy
+This static host cannot send custom HTTP headers, so the Content Security Policy
 goes in a <meta> tag. Inline scripts are allowed by SHA-256 hash, so the
 hashes must be recomputed whenever a page's inline script changes:
 
@@ -23,7 +23,7 @@ POLICY = {
     "script-src": ["'self'", "https://gc.zgo.at"],  # + per-page inline hashes
     "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
     "font-src": ["https://fonts.gstatic.com"],
-    "img-src": ["'self'", "data:", "https://jdowns525.github.io", GOATCOUNTER],
+    "img-src": ["'self'", "data:", GOATCOUNTER],
     "connect-src": ["'self'", GOATCOUNTER],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],

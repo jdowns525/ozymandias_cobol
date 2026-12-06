@@ -1,4 +1,4 @@
-/* Clickjacking guard. GitHub Pages cannot send X-Frame-Options or a
+/* Clickjacking guard. This static host cannot send X-Frame-Options or a
    frame-ancestors header, so when another site loads this page inside a
    frame, hide it (so it cannot be used as a disguised overlay) and try to
    break out to the real page. Browsers often block the break-out, which is
