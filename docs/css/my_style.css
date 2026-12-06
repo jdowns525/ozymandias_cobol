@@ -533,11 +533,11 @@ body.is-scrolling {
 }
 
 .rec--clr {
-  grid-template-columns: 6ch 22ch 34ch 18ch minmax(0, 1fr);
+  grid-template-columns: 6ch 20ch 26ch 16ch minmax(0, 1fr) 10ch;
 }
 
 .rec--bld {
-  grid-template-columns: 6ch 19ch 16ch 28ch minmax(0, 1fr) 5ch;
+  grid-template-columns: 6ch 19ch 16ch 28ch minmax(0, 1fr) 10ch;
 }
 
 .rec--fz {
