@@ -769,6 +769,66 @@ h2 .count {
   white-space: nowrap;
 }
 
+/* Datasheets catalogue: one row per film, revisions on the right. */
+.rec--film {
+  grid-template-columns: minmax(0, 1fr) 10ch 9ch 14ch minmax(16ch, 26ch);
+  padding: calc(var(--row) * 0.1) 0;
+}
+
+.rec--film[hidden] {
+  display: none;
+}
+
+.rec--film .name {
+  justify-self: start;
+  overflow-wrap: anywhere;
+}
+
+.rec--film .ty,
+.rec--film .iso,
+.rec--film .pr {
+  color: var(--dim);
+}
+
+.rec--film .revs {
+  color: var(--dim);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.5ch;
+  margin: calc(var(--row) * 0.3) 0;
+}
+
+.tags .tag-label {
+  color: var(--dim);
+  min-width: 5ch;
+}
+
+.tags button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.tags button::before { content: "["; }
+.tags button::after { content: "]"; }
+
+.tags button:hover,
+.tags button:focus-visible {
+  color: var(--green);
+  outline: none;
+}
+
+.tags button[aria-pressed="true"] {
+  color: var(--white);
+}
+
 /* 9. Responsive + motion =================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -780,6 +840,36 @@ h2 .count {
 
 /* Listings: below this width the columns stack into labelled lines. */
 @media (max-width: 56rem) {
+  .rec--film {
+    display: block;
+    padding: calc(var(--row) * 0.3) 0;
+    border-bottom: 1px solid var(--dimmer);
+  }
+
+  .rec--film.rec--head {
+    display: none;
+  }
+
+  .rec--film .name {
+    display: block;
+  }
+
+  .rec--film .ty,
+  .rec--film .iso,
+  .rec--film .pr {
+    display: inline;
+  }
+
+  .rec--film .iso::before { content: " · ISO "; }
+  .rec--film .pr::before { content: " · "; }
+
+  .rec--film .revs {
+    display: block;
+  }
+
+  .rec--film .revs::before {
+    content: "DOCS ";
+  }
   .rec--tl,
   .rec--gen,
   .rec--clr,
