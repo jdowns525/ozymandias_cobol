@@ -1139,3 +1139,38 @@ h2 .count {
     text-overflow: ellipsis;
   }
 }
+
+/* ---- Language picker (js/lang.js) — fixed, top right ---- */
+.lang-picker {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--dim);
+}
+.lang-picker label {
+  letter-spacing: 0.08em;
+}
+.lang-picker select {
+  font: inherit;
+  color: var(--green);
+  background: var(--screen);
+  border: 1px solid var(--dimmer);
+  padding: 0.2rem 0.4rem;
+  cursor: pointer;
+}
+.lang-picker select:hover,
+.lang-picker select:focus {
+  border-color: var(--amber);
+  color: var(--amber);
+  outline: none;
+}
+@media (max-width: 600px) {
+  .lang-picker { top: 0.4rem; right: 0.4rem; font-size: 0.72rem; }
+  .lang-picker label { display: none; }
+}
