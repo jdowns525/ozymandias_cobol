@@ -19,7 +19,6 @@
 
   var MENU = [
     { key: "0", name: "CHAT", note: "conversation protocol", url: "chat.html", external: false, alias: ["chat", "talk", "mavis"] },
-    { key: "1", name: "EMAIL", note: "downsjosseph@gmail.com", url: "mailto:downsjosseph@gmail.com", external: false, alias: ["email", "mail", "contact"] },
     { key: "2", name: "PHOTOS", note: "the picture archive", url: "photos.html", external: false, alias: ["photos", "photo", "archive", "portfolio"] },
     { key: "3", name: "ZINE ONE", note: "print, on gumroad", url: "https://downsjo.gumroad.com/l/xurrol?_gl=1", external: true, alias: ["zine1", "zine one"] },
     { key: "4", name: "ZINE TWO", note: "print, on gumroad", url: "https://downsjo.gumroad.com/l/xjsjw?_gl=1", external: true, alias: ["zine2", "zine two"] },
@@ -39,7 +38,7 @@
 
   var GROUPS = [
     { title: "Talk", keys: ["0"] },
-    { title: "Contact", keys: ["1", "15"] },
+    { title: "Contact", keys: ["15"] },
     { title: "Work", keys: ["2", "3", "4", "5"] },
     { title: "Files", keys: ["6", "7", "8", "14", "16"] },
     { title: "Me", keys: ["9", "10", "11", "12", "13"] }
