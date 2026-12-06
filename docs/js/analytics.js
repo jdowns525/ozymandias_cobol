@@ -62,14 +62,18 @@
     true
   );
 
-  /* Home-page counter: total page views across the site. */
+  /* Home-page counter: the site-wide total since counting began. */
   var box = document.getElementById("visitors");
   if (box) {
     fetch(base + "/counter/TOTAL.json")
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        if (!data || !data.count) return;
-        box.querySelector("b").textContent = data.count;
+        /* Unique visitors when GoatCounter reports them, else page views. */
+        var unique = data && data.count_unique;
+        var shown = unique || (data && data.count);
+        if (!shown) return;
+        box.querySelector(".lbl").textContent = unique ? "VISITORS" : "PAGE VIEWS";
+        box.querySelector("b").textContent = shown;
         box.hidden = false;
       })
       .catch(function () {});
