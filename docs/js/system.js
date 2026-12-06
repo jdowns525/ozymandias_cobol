@@ -38,10 +38,11 @@
   ];
 
   var GROUPS = [
-    { title: "Talk", keys: ["0", "1"] },
+    { title: "Talk", keys: ["0"] },
+    { title: "Contact", keys: ["1", "15"] },
     { title: "Work", keys: ["2", "3", "4", "5"] },
     { title: "Files", keys: ["6", "7", "8", "14", "16"] },
-    { title: "Me", keys: ["9", "10", "15", "11", "12", "13"] }
+    { title: "Me", keys: ["9", "10", "11", "12", "13"] }
   ];
 
   function match(query) {
