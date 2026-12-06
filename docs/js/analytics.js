@@ -62,20 +62,20 @@
     true
   );
 
-  /* Home-page counter: the site-wide total since counting began. */
+  /* Home-page counter: unique visits to the home page since counting began.
+     One visitor counts once per session however many pages or links they use. */
   var box = document.getElementById("visitors");
   if (box) {
     var lbl = box.querySelector(".lbl");
     var num = box.querySelector("b");
     box.hidden = false;
     num.textContent = "...";
-    fetch(base + "/counter/TOTAL.json", { cache: "no-store" })
+    fetch(base + "/counter//.json", { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error("counter HTTP " + r.status);
         return r.json();
       })
       .then(function (data) {
-        /* Unique visitors when GoatCounter reports them, else page views. */
         var unique = data && data.count_unique;
         var shown = unique || (data && data.count);
         if (!shown) throw new Error("counter had no count");
