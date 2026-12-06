@@ -80,7 +80,7 @@
     <script>
       (function () {
         var q = document.getElementById("q"), shown = document.getElementById("shown");
-        var rows = Array.prototype.slice.call(document.querySelectorAll(".rec--doc"));
+        var rows = Array.prototype.slice.call(document.querySelectorAll(".rec--doc[data-q]"));
         var secs = Array.prototype.slice.call(document.querySelectorAll("section.group"));
         function run() {
           var t = q.value.trim().toLowerCase(), n = 0;
@@ -89,7 +89,7 @@
             r.hidden = !ok; if (ok) n++;
           });
           secs.forEach(function (s) {
-            s.hidden = !s.querySelector(".rec--doc:not([hidden])");
+            s.hidden = !s.querySelector(".rec--doc[data-q]:not([hidden])");
           });
           shown.textContent = t ? n + " of " + rows.length : rows.length + " documents";
         }

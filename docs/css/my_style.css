@@ -829,6 +829,59 @@ h2 .count {
   color: var(--white);
 }
 
+/* Motion picture: films shot on these stocks. */
+.rec--shot {
+  grid-template-columns: minmax(0, 1fr) 5ch 22ch 30ch minmax(0, 22ch);
+  padding: calc(var(--row) * 0.1) 0;
+}
+
+.rec--shot .name {
+  justify-self: start;
+}
+
+.rec--shot .dp,
+.rec--shot .nt {
+  color: var(--dim);
+}
+
+.chip {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-right: 1ch;
+  font: inherit;
+  color: var(--green);
+  cursor: pointer;
+}
+
+.chip::before { content: "["; color: var(--dim); }
+.chip::after { content: "]"; color: var(--dim); }
+
+.chip:hover,
+.chip:focus-visible {
+  color: var(--white);
+  outline: none;
+}
+
+.now {
+  color: var(--white);
+  min-height: calc(var(--row) * 2);
+  margin: calc(var(--row) * 0.4) 0;
+}
+
+.now .now-label {
+  color: var(--dim);
+}
+
+.shot-hint {
+  color: var(--white);
+  margin: 0 0 calc(var(--row) * 0.5);
+}
+
+.shot-hint[hidden] {
+  display: none;
+}
+
 /* 9. Responsive + motion =================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -840,6 +893,36 @@ h2 .count {
 
 /* Listings: below this width the columns stack into labelled lines. */
 @media (max-width: 56rem) {
+  .rec--shot {
+    display: block;
+    padding: calc(var(--row) * 0.3) 0;
+    border-bottom: 1px solid var(--dimmer);
+  }
+
+  .rec--shot.rec--head {
+    display: none;
+  }
+
+  .rec--shot .name,
+  .rec--shot .stk {
+    display: block;
+  }
+
+  .rec--shot .yr,
+  .rec--shot .dp,
+  .rec--shot .nt {
+    display: inline;
+    color: var(--dim);
+  }
+
+  .rec--shot .dp::before {
+    content: " · ";
+  }
+
+  .rec--shot .nt {
+    display: block;
+  }
+
   .rec--film {
     display: block;
     padding: calc(var(--row) * 0.3) 0;
