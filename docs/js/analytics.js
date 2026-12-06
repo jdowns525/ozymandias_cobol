@@ -13,13 +13,32 @@
 
   /* The home page is counted as "/" however it was reached. */
   global.goatcounter = {
+    no_onload: true,
     path: function (p) {
       return p.replace(/\/index\.html$/, "/");
     }
   };
 
+  /* A browser's home-page visit is reported once per 24 hours; every
+     other page is reported each time, as usual. */
+  var DAY = 24 * 60 * 60 * 1000;
+  function sendView() {
+    var gc = global.goatcounter;
+    if (!gc || typeof gc.count !== "function") return;
+    var home = /^\/(index\.html)?$/.test(location.pathname);
+    if (home) {
+      try {
+        var last = Number(localStorage.getItem("ozy_home_seen")) || 0;
+        if (Date.now() - last < DAY) return;
+        localStorage.setItem("ozy_home_seen", String(Date.now()));
+      } catch (e) {}
+    }
+    gc.count();
+  }
+
   var tag = document.createElement("script");
   tag.async = true;
+  tag.onload = sendView;
   tag.src = "https://gc.zgo.at/count.js";
   tag.setAttribute("data-goatcounter", base + "/count");
   document.head.appendChild(tag);
@@ -62,20 +81,20 @@
     true
   );
 
-  /* Home-page counter: the site-wide total since counting began. */
+  /* Home-page counter: unique visits to the home page since counting began.
+     One visitor counts once per session however many pages or links they use. */
   var box = document.getElementById("visitors");
   if (box) {
     var lbl = box.querySelector(".lbl");
     var num = box.querySelector("b");
     box.hidden = false;
     num.textContent = "...";
-    fetch(base + "/counter/TOTAL.json", { cache: "no-store" })
+    fetch(base + "/counter//.json", { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error("counter HTTP " + r.status);
         return r.json();
       })
       .then(function (data) {
-        /* Unique visitors when GoatCounter reports them, else page views. */
         var unique = data && data.count_unique;
         var shown = unique || (data && data.count);
         if (!shown) throw new Error("counter had no count");
