@@ -87,7 +87,7 @@
   if (!box) {
     var paras = document.getElementsByTagName("p");
     for (var i = 0; i < paras.length; i++) {
-      if (/Josseph Downs 2026/.test(paras[i].textContent)) {
+      if (/Ozymandias 2026/.test(paras[i].textContent)) {
         box = document.createElement("p");
         box.className = "credit";
         box.id = "visitors";
