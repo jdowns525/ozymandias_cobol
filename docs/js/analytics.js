@@ -62,10 +62,10 @@
     true
   );
 
-  /* Visitor counter on the home page: views of "/". */
+  /* Home-page counter: total page views across the site. */
   var box = document.getElementById("visitors");
   if (box) {
-    fetch(base + "/counter//.json")
+    fetch(base + "/counter/TOTAL.json")
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (!data || !data.count) return;
