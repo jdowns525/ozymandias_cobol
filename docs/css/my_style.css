@@ -532,6 +532,10 @@ body.is-scrolling {
   grid-template-columns: 6ch 4ch 22ch 26ch minmax(0, 1fr);
 }
 
+.rec--clr {
+  grid-template-columns: 6ch 22ch 34ch 18ch minmax(0, 1fr);
+}
+
 .rec--bld {
   grid-template-columns: 6ch 19ch 16ch 28ch minmax(0, 1fr) 5ch;
 }
@@ -778,6 +782,7 @@ h2 .count {
 @media (max-width: 56rem) {
   .rec--tl,
   .rec--gen,
+  .rec--clr,
   .rec--fz,
   .rec--kv,
   .rec--doc,
@@ -802,6 +807,7 @@ h2 .count {
 
   .rec--tl .nte,
   .rec--gen > span,
+  .rec--clr > span,
   .rec--fz > span,
   .rec--bld > span {
     display: block;
@@ -819,6 +825,7 @@ h2 .count {
 
   .rec--fz > span::before,
   .rec--gen > span::before,
+  .rec--clr > span::before,
   .rec--bld > span::before {
     content: attr(data-label) ": ";
     color: var(--dimmer);
