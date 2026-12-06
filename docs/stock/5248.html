@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ozymandias — 5248 · EXR 100T</title>
+    <meta name="description" content="EXR 100T (5248): colour negative camera film. Shot on it: Fight Club, The Age of Innocence. Datasheets, facts and sources." />
+    <link rel="icon" href="../pokeball.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/my_style.css" />
+  </head>
+  <body class="is-scrolling">
+    <main class="terminal terminal--wide">
+      <div class="status">
+        <span class="binary">FILM-LIBRARY / MOTION / 5248</span>
+        <span class="clock" id="clock">--:--:--</span>
+      </div>
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      </div>
+      <p class="back"><a class="link-text" href="../film-motion.html">&lt;= MOTION PICTURE</a></p>
+
+      <h1 class="masthead">5248 · EXR 100T</h1>
+      <p class="strapline">A medium-speed tungsten stock, the EXR successor to the classic 5247.</p>
+      <section class="group report">
+        <h2>Specs</h2>
+        <div class="rec rec--kv"><span class="seq">000100</span><span class="lbl">TYPE</span><span class="val">Colour negative camera film</span></div>
+        <div class="rec rec--kv"><span class="seq">000200</span><span class="lbl">FAMILY</span><span class="val">EXR</span></div>
+        <div class="rec rec--kv"><span class="seq">000300</span><span class="lbl">SPEED</span><span class="val">EI 100 tungsten</span></div>
+        <div class="rec rec--kv"><span class="seq">000400</span><span class="lbl">PROCESS</span><span class="val">ECN-2</span></div>
+        <div class="rec rec--kv"><span class="seq">000500</span><span class="lbl">DATASHEETS DATED</span><span class="val">1999</span></div>
+      </section>
+
+      <section class="group report">
+        <h2>Shot on 5248 <span class="count">2 films</span></h2>
+        <div class="rec rec--sf rec--head" aria-hidden="true"><span>FILM</span><span>YEAR</span><span>DETAILS</span><span>SOURCE</span></div>
+        <div class="rec rec--sf"><span class="name">Fight Club</span><span class="yr" data-label="YEAR">1999</span><span class="nt" data-label="DETAILS">Jeff Cronenweth; Super 35</span><a class="link-text src" href="https://theasc.com/magazine/nov99/anarchy/pg2.htm" target="_blank" rel="noopener">American Cinematographer</a></div>
+        <div class="rec rec--sf"><span class="name">The Age of Innocence</span><span class="yr" data-label="YEAR">1993</span><span class="nt" data-label="DETAILS">Michael Ballhaus</span><a class="link-text src" href="https://filmcolors.org/?p=17409" target="_blank" rel="noopener">filmcolors.org</a></div>
+      </section>
+
+      <section class="group report">
+        <h2>Notes &amp; processes</h2>
+        <p class="fact">&gt; Darius Khondji named 5248 and 5247 as stocks whose curves he would push and pull scene to scene. <a class="link-text" href="https://theasc.com/articles/the-end-of-the-century-as-we-knew-it-the-1990s" target="_blank" rel="noopener">[American Cinematographer]</a></p>
+      </section>
+
+      <section class="group report">
+        <h2>Documents <span class="count">1</span></h2>
+        <div class="rec rec--doc rec--head" aria-hidden="true"><span class="seq">SEQ</span><span>DOCUMENT</span><span>PAGES</span><span>SIZE</span></div>
+        <div class="rec rec--doc"><span class="seq">000100</span><a class="link-text name" href="../film/motion/motion-picture/5248.pdf" target="_blank" rel="noopener">5248</a><span class="pg" data-label="PAGES">4 p</span><span class="sz" data-label="SIZE">88 KB</span></div>
+      </section>
+
+      <section class="group report">
+        <h2>Also in EXR</h2>
+        <p class="related"><a class="chip-link" href="5245.html">[5245 EXR 50D]</a> <a class="chip-link" href="5293.html">[5293 EXR 200T]</a> <a class="chip-link" href="5298.html">[5298 EXR 500T]</a></p>
+      </section>
+
+      <p class="pager"><a class="link-text" href="5245.html">&lt;= 5245 EXR 50D</a> <a class="link-text" href="5293.html">5293 EXR 200T =&gt;</a></p>
+
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      </div>
+      <p class="credit">Datasheets belong to Eastman Kodak and are kept here as reference copies. Film credits link to their sources; if you know of another film shot on this stock, email downsjosseph@gmail.com.</p>
+      <p class="credit">&copy; Josseph Downs 2026</p>
+      <p class="keys"><span><b>ESC</b> motion picture</span> <span><b>&larr; &rarr;</b> previous / next stock</span></p>
+    </main>
+    <script src="../js/system.js"></script>
+    <script>
+      (function () {
+        OZY.startClock(document.getElementById("clock"));
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") window.location.href = "../film-motion.html";
+          if (event.key === "ArrowLeft") window.location.href = "5245.html";
+          if (event.key === "ArrowRight") window.location.href = "5293.html";
+        });
+      })();
+    </script>
+    <script src="../js/analytics.js" defer></script>
+  </body>
+</html>

@@ -882,6 +882,62 @@ h2 .count {
   display: none;
 }
 
+/* Stock pages */
+.chip { text-decoration: none; }
+
+.rec--doc .name .stk-tag {
+  color: var(--dim);
+  margin-left: 1ch;
+}
+
+.rec--doc .name .pdf {
+  color: var(--dim);
+  margin-left: 1ch;
+  text-decoration: none;
+}
+
+.rec--doc .name .pdf::before { content: "["; }
+.rec--doc .name .pdf::after { content: "]"; }
+
+.rec--doc .name .pdf:hover,
+.rec--doc .name .pdf:focus-visible {
+  color: var(--white);
+}
+
+.rec--sf {
+  grid-template-columns: minmax(0, 1fr) 5ch minmax(0, 1.3fr) 22ch;
+  padding: calc(var(--row) * 0.1) 0;
+}
+
+.rec--sf .name { color: var(--white); }
+.rec--sf .nt { color: var(--dim); }
+.rec--sf .src { justify-self: start; }
+
+.fact { margin: calc(var(--row) * 0.3) 0; }
+.fact .dim, .dim { color: var(--dim); }
+
+.related .chip-link,
+.pager a {
+  margin-right: 2ch;
+  display: inline-block;
+}
+
+.chip-link {
+  color: var(--green);
+  text-decoration: none;
+}
+
+.chip-link:hover,
+.chip-link:focus-visible { color: var(--white); }
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1ch;
+  margin: calc(var(--row) * 0.8) 0;
+}
+
 /* 9. Responsive + motion =================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -893,6 +949,20 @@ h2 .count {
 
 /* Listings: below this width the columns stack into labelled lines. */
 @media (max-width: 56rem) {
+  .rec--sf {
+    display: block;
+    padding: calc(var(--row) * 0.3) 0;
+    border-bottom: 1px solid var(--dimmer);
+  }
+
+  .rec--sf.rec--head { display: none; }
+
+  .rec--sf .name,
+  .rec--sf .nt,
+  .rec--sf .src { display: block; }
+
+  .rec--doc .name .stk-tag { display: block; margin-left: 0; }
+
   .rec--shot {
     display: block;
     padding: calc(var(--row) * 0.3) 0;
