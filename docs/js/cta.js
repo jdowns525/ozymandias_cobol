@@ -1,9 +1,9 @@
 /* CTA LOOP — live, zoomable map of CTA L trains.
    Opens on the Loop; zoom out to see the whole system.
-   Live mode: positions come from the proxy in js/cta-config.js (a
+   Always live: positions come from the proxy in js/cta-config.js (a
    Cloudflare Worker that keeps the CTA API key secret; see /cta-proxy).
-   Demo mode: with no proxy, or when it fails, simulated trains run every
-   line so the page still shows how it works. Network data: js/cta-network.js */
+   If the feed drops, the last real positions stay up while the page
+   reconnects; it never shows made-up trains. Network data: js/cta-network.js */
 (function () {
   "use strict";
 
@@ -53,6 +53,19 @@
     ko: { live: "실시간", demo: "데모 · 가상 열차", connecting: "연결 중", error: "데이터 없음 · 데모 표시", updated: "{n}초 전 업데이트", trains: "운행 중인 열차 {n}대", at: "정차 중", arriving: "곧 도착", min: "{n}분", none: "도착 예정 없음", to: "행", delayed: "지연", loop: "루프", selected: "선택한 역", pick: "지도에서 역을 누르면 열차가 표시됩니다." },
     zh: { live: "实时", demo: "演示 · 模拟列车", connecting: "连接中", error: "数据不可用 · 演示", updated: "{n} 秒前更新", trains: "{n} 列车运行中", at: "停靠中", arriving: "即将到站", min: "{n} 分钟", none: "暂无列车", to: "开往", delayed: "延误", loop: "环线", selected: "已选车站", pick: "点击地图上的车站查看列车。" }
   };
+  // words for when the live feed drops for a moment
+  var MORE = {
+    en: { reconnecting: "RECONNECTING", last: "last update {n}s ago", offline: "LIVE FEED NOT SET UP" },
+    de: { reconnecting: "VERBINDE NEU", last: "letzte Daten vor {n} s", offline: "LIVE-FEED NICHT EINGERICHTET" },
+    fr: { reconnecting: "RECONNEXION", last: "dernière mise à jour il y a {n} s", offline: "FLUX EN DIRECT NON CONFIGURÉ" },
+    es: { reconnecting: "RECONECTANDO", last: "última actualización hace {n} s", offline: "FUENTE EN VIVO SIN CONFIGURAR" },
+    it: { reconnecting: "RICONNESSIONE", last: "ultimo aggiornamento {n} s fa", offline: "FEED IN DIRETTA NON CONFIGURATO" },
+    pt: { reconnecting: "RECONECTANDO", last: "última atualização há {n} s", offline: "FEED AO VIVO NÃO CONFIGURADO" },
+    ja: { reconnecting: "再接続中", last: "最終更新 {n} 秒前", offline: "ライブデータ未設定" },
+    ko: { reconnecting: "다시 연결 중", last: "마지막 업데이트 {n}초 전", offline: "실시간 데이터 미설정" },
+    zh: { reconnecting: "重新连接中", last: "最后更新 {n} 秒前", offline: "实时数据未设置" }
+  };
+  Object.keys(MORE).forEach(function (l) { Object.assign(WORDS[l], MORE[l]); });
   function lang() { return (document.documentElement.lang || "en").slice(0, 2); }
   function w(key, n) {
     var t = (WORDS[lang()] || WORDS.en)[key] || WORDS.en[key];
@@ -500,9 +513,10 @@
   function renderStatus() {
     feedEl.setAttribute("data-mode", mode);
     modeEl.textContent = w(mode);
-    var bits = [];
-    if (mode === "live" && lastFetch) bits.push(w("updated", Math.max(0, Math.round((Date.now() - lastFetch) / 1000))));
-    if (mode !== "connecting") bits.push(w("trains", count));
+    var bits = [], age = Math.max(0, Math.round((Date.now() - lastFetch) / 1000));
+    if (mode === "live" && lastFetch) bits.push(w("updated", age));
+    if (mode === "reconnecting" && lastFetch) bits.push(w("last", age));
+    if (lastFetch) bits.push(w("trains", count));
     updEl.textContent = bits.length ? "· " + bits.join(" · ") : "";
   }
 
@@ -545,8 +559,11 @@
     return { k: tw.to.k, s: tw.from.s + (tw.to.s - tw.from.s) * ease(now, tw.t0) };
   }
   function fetchLive() {
-    return fetch(window.CTA_PROXY_URL, { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    // give up on a request that hangs, so the next check can still run
+    var ctl = window.AbortController ? new AbortController() : null;
+    var killer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
+    return fetch(window.CTA_PROXY_URL, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(killer); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (j) {
         var list = parseCTA(j), now = performance.now();
         list.forEach(function (t) {
@@ -557,7 +574,6 @@
         live = list;
         lastFetch = Date.now();
         mode = "live";
-        demoOn = false;
         tick();
       });
   }
@@ -570,80 +586,11 @@
     });
   }
 
-  /* ---- Demo mode (simulation over every line) --------------------------------- */
-  var SPEED = 16, DWELL = 18;
-  function buildPath(k) {
-    var seq = NET.lines[k];
-    // Loop lines: out to the Loop, once around, then back the way they came
-    var seen = {}, entry = -1, i;
-    for (i = 0; i < seq.length; i++) {
-      if (seen[seq[i]] !== undefined) { entry = seen[seq[i]]; break; }
-      seen[seq[i]] = i;
-    }
-    var back = entry > -1 ? seq.slice(0, entry).reverse() : seq.slice(0, -1).reverse();
-    var full = seq.concat(back);
-    var pts = full.map(ll), cum = [0], stops = [];
-    for (i = 1; i < pts.length; i++) cum.push(cum[i - 1] + meters(pts[i - 1], pts[i]));
-    full.forEach(function (id, j) { if (ST[id] && j > 0) stops.push({ s: cum[j], id: id }); });
-    var stations = seq.filter(function (x) { return ST[x]; });
-    return {
-      pts: pts, cum: cum, len: cum[cum.length - 1], stops: stops, turn: cum[seq.length - 1],
-      outDest: entry > -1 ? "Loop" : ST[stations[stations.length - 1]].n, backDest: ST[stations[0]].n
-    };
-  }
-  var PATHS = {}, DEMO = [];
-  Object.keys(NET.lines).forEach(function (k) {
-    var path = PATHS[k] = buildPath(k);
-    var n = k === "y" || k === "g2" ? 2 : Math.max(2, Math.round(path.len / 4200));
-    for (var i = 0; i < n; i++) {
-      DEMO.push({ k: k, rt: lineKey(k), phase: i / n, rn: String((ORDER.indexOf(lineKey(k)) + 1) * 100 + i + (k === "g2" ? 50 : 1)) });
-    }
-  });
-  function demoState(path, phase, tSec) {
-    var T = path.len / SPEED + path.stops.length * DWELL;
-    var t = ((tSec / T + phase) % 1) * T;
-    var s = 0, clock = 0, stopped = null, next = null, eta;
-    for (var i = 0; i <= path.stops.length; i++) {
-      var target = i < path.stops.length ? path.stops[i].s : path.len;
-      var run = (target - s) / SPEED;
-      if (t < clock + run) {
-        s += (t - clock) * SPEED;
-        next = i < path.stops.length ? path.stops[i] : null;
-        eta = next ? (next.s - s) / SPEED : undefined;
-        break;
-      }
-      clock += run; s = target;
-      if (i === path.stops.length) break;
-      if (t < clock + DWELL) { stopped = path.stops[i]; next = stopped; eta = 0; break; }
-      clock += DWELL;
-    }
-    var seg = 1;
-    while (seg < path.cum.length - 1 && path.cum[seg] < s) seg++;
-    var a = path.pts[seg - 1], b = path.pts[seg];
-    var segLen = path.cum[seg] - path.cum[seg - 1] || 1;
-    var k = Math.max(0, Math.min(1, (s - path.cum[seg - 1]) / segLen));
-    var heading = (Math.atan2((b[1] - a[1]) * M_LON, (b[0] - a[0]) * M_LAT) * 180 / Math.PI + 360) % 360;
-    return {
-      lat: a[0] + (b[0] - a[0]) * k, lon: a[1] + (b[1] - a[1]) * k, heading: heading,
-      stopped: !!stopped, nextId: next ? next.id : null, next: next ? ST[next.id].n : null, eta: eta,
-      dest: s < path.turn ? path.outDest : path.backDest
-    };
-  }
-  var demoOn = false, demoStart = performance.now() - 600000;
-  function demoList() {
-    var t = (performance.now() - demoStart) / 1000;
-    return DEMO.map(function (d) {
-      return Object.assign({ rt: d.rt, rn: d.rn }, demoState(PATHS[d.k], d.phase, t));
-    });
-  }
-
   /* ---- Main loop ------------------------------------------------------------- */
+  // Always live: the map only ever shows real CTA trains. If the feed drops for
+  // a moment, the last real positions stay on screen while it reconnects.
   function frame() {
-    if (demoOn) {
-      var list = demoList();
-      count = list.length;
-      drawTrains(list);
-    } else if (mode === "live") {
+    if (lastFetch) {
       var now = performance.now();
       count = live.length;
       drawTrains(live.map(function (t) {
@@ -654,8 +601,7 @@
     requestAnimationFrame(frame);
   }
   function tick() {
-    if (demoOn) renderBoard(demoList());
-    else if (mode === "live") renderBoard(liveNow());
+    if (lastFetch) renderBoard(liveNow());
     renderStatus();
     var sh = document.getElementById("cta-sel-h");
     if (sh) {
@@ -679,16 +625,29 @@
 
   if (window.CTA_PROXY_URL) {
     renderStatus();
+    // check every 20 s; after a failed check, try again sooner
+    var timer = null, busy = false;
     var poll = function () {
-      fetchLive().catch(function () {
-        if (mode !== "live" || Date.now() - lastFetch > 120000) { mode = "error"; demoOn = true; }
+      clearTimeout(timer);
+      if (busy) return;
+      busy = true;
+      fetchLive().then(function () {
+        busy = false;
+        timer = setTimeout(poll, 20000);
+      }, function () {
+        busy = false;
+        mode = lastFetch ? "reconnecting" : "connecting";
+        timer = setTimeout(poll, 8000);
       });
     };
     poll();
-    setInterval(poll, 20000);
+    // browsers slow down timers in background tabs: refresh the moment the tab is back
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && Date.now() - lastFetch > 15000) poll();
+    });
+    window.addEventListener("online", poll);
   } else {
-    mode = "demo";
-    demoOn = true;
+    mode = "offline";
   }
   requestAnimationFrame(frame);
   tick();
