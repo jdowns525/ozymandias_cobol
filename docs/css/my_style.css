@@ -1483,3 +1483,56 @@ h2 .count {
 @media (max-width: 900px) {
   .cta-wrap { grid-template-columns: 1fr; }
 }
+
+/* ---- Home menu (index.html) — framed panels, matching the archive pages ---- */
+#menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.6ch;
+  margin-top: calc(var(--row) * 0.6);
+}
+#menu .group {
+  margin: 0;
+  border: 1px solid var(--dimmer);
+  border-top: 3px solid var(--green);
+  background: rgba(70, 232, 140, 0.025);
+  padding: calc(var(--row) * 0.35) 1.2ch calc(var(--row) * 0.45);
+}
+#menu .group:nth-child(2) { border-top-color: var(--amber); }
+#menu .group:nth-child(3) { border-top-color: var(--cyan); grid-column: 1 / -1; }
+#menu .group:nth-child(4) { border-top-color: #8fd9a8; grid-column: 1 / -1; }
+#menu .group:nth-child(5) { border-top-color: #e9e27a; grid-column: 1 / -1; }
+#menu .group h2 {
+  font-size: 0.8em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: calc(var(--row) * 0.2);
+}
+#menu .group li + li .opt { border-top: 1px dashed rgba(70, 232, 140, 0.12); }
+#menu .opt {
+  padding: 0.1rem 0.6ch;
+  line-height: 1.7;
+}
+#menu .opt[target="_blank"] .name::after {
+  content: " ↗";
+  color: var(--dim);
+  font-size: 0.85em;
+}
+#menu .opt:hover .name::after,
+#menu .opt:focus-visible .name::after,
+#menu .opt.is-armed .name::after { color: var(--screen); }
+/* the two short panels sit side by side, so give the note its own line */
+#menu .group:nth-child(-n+2) .opt {
+  grid-template-columns: 3ch minmax(0, 1fr);
+}
+#menu .group:nth-child(-n+2) .opt .note {
+  grid-column: 2;
+  font-size: 0.9em;
+  line-height: 1.4;
+  padding-bottom: 0.15rem;
+}
+@media (max-width: 640px) {
+  #menu { grid-template-columns: 1fr; }
+  #menu .group:nth-child(n) { grid-column: auto; }
+}

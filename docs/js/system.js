@@ -19,18 +19,14 @@
 
   var MENU = [
     { key: "0", name: "CHAT", note: "conversation protocol", url: "chat.html", external: false, alias: ["chat", "talk", "mavis"] },
-    { key: "2", name: "PHOTOS", note: "the picture archive", url: "photos.html", external: false, alias: ["photos", "photo", "archive", "portfolio"] },
+    { key: "2", name: "PHOTOS", note: "@0zymanndias, on instagram", url: "https://www.instagram.com/0zymanndias", external: true, alias: ["photos", "photo", "portfolio", "photo ig", "instagram", "insta", "ig"] },
     { key: "3", name: "ZINE ONE", note: "print, on gumroad", url: "https://downsjo.gumroad.com/l/xurrol?_gl=1", external: true, alias: ["zine1", "zine one"] },
     { key: "4", name: "ZINE TWO", note: "print, on gumroad", url: "https://downsjo.gumroad.com/l/xjsjw?_gl=1", external: true, alias: ["zine2", "zine two"] },
     { key: "5", name: "BLOG", note: "writing, on medium", url: "https://medium.com/@downsjosseph", external: true, alias: ["blog", "writing", "medium"] },
     { key: "6", name: "FUJI SIMS", note: "8 film recipes, x-trans v", url: "fuji.html", external: false, alias: ["fuji", "sims", "recipes", "film"] },
     { key: "7", name: "ZINE TEMPLATE", note: "create your own digital zine", url: "zine-template.html", external: false, alias: ["template", "zine template"] },
     { key: "8", name: "FILM LIBRARY", note: "datasheets, books, filter data", url: "film.html", external: false, alias: ["film library", "film docs", "docs", "datasheets", "datasheet", "kodak", "library"] },
-    { key: "9", name: "POEM", note: "origin of the ozymandias name.", url: "origin.html", external: false, alias: ["poem", "origin", "shelley", "ozymandias"] },
-    { key: "10", name: "PHOTO IG", note: "@0zymanndias", url: "https://www.instagram.com/0zymanndias", external: true, alias: ["photo ig", "photo instagram", "instagram", "insta", "ig"] },
     { key: "11", name: "SOUNDCLOUD", note: "noises", url: "https://m.soundcloud.com/0zymanndias", external: true, alias: ["soundcloud", "music", "sc"] },
-    { key: "12", name: "STRAVA", note: "rides", url: "https://strava.app.link/RF4qezfm0Wb", external: true, alias: ["strava", "rides", "cycling", "bike"] },
-    { key: "13", name: "TIKTOK", note: "@0zymanndias", url: "https://www.tiktok.com/@0zymanndias?_t=ZP-904tGFoKYYw&_r=1", external: true, alias: ["tiktok", "tok", "video"] },
     { key: "14", name: "RIVENDELL RBW", note: "archives, readers, catalogs", url: "archive.html", external: false, alias: ["rivendell", "rivendell rbw archives", "rbw archives", "riv", "rbw", "atlantis", "reader", "catalogs"] },
     { key: "16", name: "ROAD TRIP ROUTES", note: "drivable maps, google maps files", url: "roadtrip.html", external: false, alias: ["road trip routes", "roadtrip", "road trip", "routes", "route 66", "maps", "map"] },
     { key: "17", name: "CTA LOOP", note: "live L trains, chicago loop", url: "cta.html", external: false, alias: ["cta", "cta loop", "loop", "l", "train", "trains", "chicago"] },
@@ -42,7 +38,7 @@
     { title: "Contact", keys: ["15"] },
     { title: "Work", keys: ["2", "3", "4", "5"] },
     { title: "Files", keys: ["6", "7", "8", "14", "16", "17"] },
-    { title: "Me", keys: ["9", "10", "11", "12", "13"] }
+    { title: "Me", keys: ["11"] }
   ];
 
   function match(query) {
@@ -167,7 +163,7 @@
       if (has(lower, topic.words)) return pick(topic.lines);
     }
     if (has(lower, ["help", "commands", "menu"]))
-      return "Here's what I can do. Type any menu option by name or number — PHOTOS, STRAVA, BLOG, 5 — and I'll open it. Ask me about movies, games, space, COBOL, photography, coffee, or just say FACT and I'll produce something from the drawer. CLEAR wipes the screen, EXIT returns you to the menu.";
+      return "Here's what I can do. Type any menu option by name or number — PHOTOS, BLOG, 5 — and I'll open it. Ask me about movies, games, space, COBOL, photography, coffee, or just say FACT and I'll produce something from the drawer. CLEAR wipes the screen, EXIT returns you to the menu.";
     if (String(text).indexOf("?") > -1) return pick(BANKS.questions);
     if (has(lower, ["hi", "hello", "hey", "yo", "sup", "howdy"]))
       return pick(BANKS.greetings);
