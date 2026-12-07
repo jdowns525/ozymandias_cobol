@@ -1174,3 +1174,140 @@ h2 .count {
   .lang-picker { top: 0.4rem; right: 0.4rem; font-size: 0.72rem; }
   .lang-picker label { display: none; }
 }
+
+/* ---- Atlantis page (atlantis.html) ---- */
+.atl-sec {
+  margin-top: calc(var(--row) * 1.25);
+}
+.atl-sec > h2 {
+  letter-spacing: 0.06em;
+  margin-bottom: calc(var(--row) * 0.4);
+}
+
+/* Era timeline */
+.atl-tl { margin: calc(var(--row) * 0.25) 0 calc(var(--row) * 0.5); }
+.atl-tl-bar {
+  display: flex;
+  gap: 3px;
+  height: calc(var(--row) * 1.25);
+}
+.atl-seg {
+  display: flex;
+  align-items: center;
+  padding: 0 0.7ch;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bg);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px);
+}
+.atl-seg--toyo { flex: 14; background-color: var(--green); }
+.atl-seg--wat  { flex: 5;  background-color: var(--cyan); }
+.atl-seg--tw   { flex: 9;  background-color: var(--amber); }
+.atl-tl-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  font-size: 0.8em;
+  color: var(--dim);
+  border-top: 1px dashed var(--dimmer);
+  padding-top: 0.2rem;
+}
+
+/* Generation cards */
+.atl-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.atl-card {
+  border: 1px solid var(--dimmer);
+  border-top: 3px solid var(--green);
+  background: rgba(70, 232, 140, 0.025);
+  padding: calc(var(--row) * 0.5) 1.4ch calc(var(--row) * 0.6);
+}
+.atl-card--wat { border-top-color: var(--cyan); }
+.atl-card--tw  { border-top-color: var(--amber); }
+.atl-gen {
+  font-size: 0.8em;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+}
+.atl-card-b {
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1.1em;
+  margin-top: 0.15rem;
+}
+.atl-card--toyo .atl-card-y { color: var(--green); }
+.atl-card--wat .atl-card-y  { color: var(--cyan); }
+.atl-card--tw .atl-card-y   { color: var(--amber); }
+.atl-card-y {
+  font-size: 0.9em;
+  margin-bottom: calc(var(--row) * 0.35);
+  padding-bottom: calc(var(--row) * 0.35);
+  border-bottom: 1px dashed var(--dimmer);
+}
+.atl-card-t {
+  margin: 0;
+  color: var(--dim);
+  font-size: 0.95em;
+}
+
+/* Notes */
+.atl-notes {
+  display: grid;
+  gap: calc(var(--row) * 0.6);
+}
+.atl-note {
+  border-left: 2px solid var(--dimmer);
+  padding-left: 1.6ch;
+  max-width: 82ch;
+}
+.atl-note-l {
+  color: var(--green);
+  font-weight: 500;
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+}
+.atl-note-t {
+  margin: 0.15rem 0 0;
+  color: var(--dim);
+  color: color-mix(in srgb, var(--green) 55%, var(--bg));
+}
+.atl-note--low { border-left-color: var(--amber); }
+.atl-note--low .atl-note-l { color: var(--amber); }
+
+/* Sources */
+.atl-src li {
+  display: grid;
+  grid-template-columns: 14ch minmax(0, 1fr);
+  align-items: baseline;
+}
+.atl-src {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.atl-tag {
+  font-size: 0.75em;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.atl-tag::before { content: "["; color: var(--dimmer); }
+.atl-tag::after  { content: "]"; color: var(--dimmer); }
+.atl-tag--rivendell { color: var(--amber); }
+.atl-tag--forum { color: var(--cyan); }
+.atl-tag--cyclofiend { color: var(--green); }
+
+@media (max-width: 760px) {
+  .atl-cards { grid-template-columns: 1fr; }
+  .atl-seg { font-size: 0.7em; padding: 0 0.4ch; }
+  .atl-tl-axis span:nth-child(2), .atl-tl-axis span:nth-child(4) { display: none; }
+  .atl-src li { grid-template-columns: 1fr; }
+}
