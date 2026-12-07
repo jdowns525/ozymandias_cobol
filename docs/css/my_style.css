@@ -1322,8 +1322,16 @@ h2 .count {
 }
 .atl-table .rec--head {
   color: var(--cyan);
-  letter-spacing: 0.05em;
-  font-size: 0.9em;
+}
+.atl-table .rec { column-gap: 1.5ch; }
+.atl-table .rec--bld {
+  grid-template-columns: 6ch 19ch 14ch minmax(0, 1fr) minmax(0, 1.1fr) 10ch;
+}
+.atl-table .rec--clr {
+  grid-template-columns: 6ch 18ch minmax(0, 1fr) 15ch minmax(0, 1.2fr) 10ch;
+}
+.atl-table--serials .rec--bld {
+  grid-template-columns: 6ch 13ch 18ch minmax(0, 1fr) minmax(0, 1.4fr) 10ch;
 }
 .atl-table + .atl-notes,
 .atl-notes + .atl-table {
