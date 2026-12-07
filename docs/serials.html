@@ -35,46 +35,82 @@
       <h1 class="masthead">SERIAL NUMBERS</h1>
       <p class="strapline">How to date and place a Rivendell from the serial stamped on the frame. Rivendell publishes the Taiwan rules; the Toyo and Waterford rules come from owners and from Waterford.</p>
 
-      <section class="group report">
+      <section class="group report atl-sec">
         <h2>A. Serial systems by builder</h2>
         <p class="blurb">CONFIDENCE: HIGH = Rivendell or the builder publishes it. MED = several owners agree. LOW = one owner's reading.</p>
-        <div class="rec rec--bld rec--head" aria-hidden="true"><span class="seq">SEQ</span><span>PREFIX</span><span>BUILT BY</span><span>FORMAT</span><span>EXAMPLES</span><span>CONFIDENCE</span></div>
-        <div class="rec rec--bld"><span class="seq">000100</span><span class="mdl" data-label="PREFIX">AT</span><span class="yr" data-label="BUILT BY">Toyo (Japan), Atlantis</span><span class="bld" data-label="FORMAT">AT plus a number, counted in order</span><span class="nte" data-label="EXAMPLES">AT0051, AT0115 and AT0615 reported by owners. Stamped under the bottom bracket, parallel with the spindle.</span><span class="conf conf-MED" data-label="CONFIDENCE">MED</span></div>
-        <div class="rec rec--bld"><span class="seq">000200</span><span class="mdl" data-label="PREFIX">RB</span><span class="yr" data-label="BUILT BY">Toyo (Japan), Rambouillet</span><span class="bld" data-label="FORMAT">RB plus a consecutive number</span><span class="nte" data-label="EXAMPLES">An owner reads RB841 as the 841st Rambouillet. Another reports numbering through at least 1200.</span><span class="conf conf-LOW" data-label="CONFIDENCE">LOW</span></div>
-        <div class="rec rec--bld"><span class="seq">000300</span><span class="mdl" data-label="PREFIX">A to H, J to M</span><span class="yr" data-label="BUILT BY">Waterford (USA)</span><span class="bld" data-label="FORMAT">Month letter, two-digit year, three-digit number for that month</span><span class="nte" data-label="EXAMPLES">E96058 is the 58th frame of May 1996. J97045 (Sept 1997), K95017 (Oct 1995), L10024 (Nov 2010), M14008 (Dec 2014).</span><span class="conf conf-MED" data-label="CONFIDENCE">MED</span></div>
-        <div class="rec rec--bld"><span class="seq">000400</span><span class="mdl" data-label="PREFIX">M</span><span class="yr" data-label="BUILT BY">Taiwan (maker M)</span><span class="bld" data-label="FORMAT">M, then year, then month, then a sequence number</span><span class="nte" data-label="EXAMPLES">Rivendell's own example is a green frame from November 2025. An owner reads an M serial on a Cheviot as Oct 2018, number 41.</span><span class="conf conf-HIGH" data-label="CONFIDENCE">HIGH</span></div>
-        <div class="rec rec--bld"><span class="seq">000500</span><span class="mdl" data-label="PREFIX">T</span><span class="yr" data-label="BUILT BY">Taiwan (maker T)</span><span class="bld" data-label="FORMAT">Third letter is the year, fourth letter is the month</span><span class="nte" data-label="EXAMPLES">Decoded with a chart on Rivendell's page. Examples there include an August 2023 silver frame.</span><span class="conf conf-HIGH" data-label="CONFIDENCE">HIGH</span></div>
-        <div class="rec rec--cmt"><span class="seq">000600</span><span class="cmt">*</span><span class="cmt-t"><b>MONTH LETTERS:</b> Waterford counts A for January and skips I, so J is September, K October, L November and M December. H is August.</span></div>
-        <div class="rec rec--cmt"><span class="seq">000700</span><span class="cmt">*</span><span class="cmt-t"><b>A LEADING M:</b> M means December in Waterford's system and the maker on Taiwan frames. The digits that follow tell which: a Waterford serial usually has one letter then five digits, while owners report Taiwan M serials with more digits that read as year and month.</span></div>
+        <div class="atl-table">
+          <div class="rec rec--bld rec--head" aria-hidden="true"><span class="seq">SEQ</span><span>PREFIX</span><span>BUILT BY</span><span>FORMAT</span><span>EXAMPLES</span><span>CONFIDENCE</span></div>
+          <div class="rec rec--bld"><span class="seq">000100</span><span class="mdl" data-label="PREFIX">AT</span><span class="yr" data-label="BUILT BY">Toyo (Japan), Atlantis</span><span class="bld" data-label="FORMAT">AT plus a number, counted in order</span><span class="nte" data-label="EXAMPLES">AT0051, AT0115 and AT0615 reported by owners. Stamped under the bottom bracket, parallel with the spindle.</span><span class="conf conf-MED" data-label="CONFIDENCE">MED</span></div>
+          <div class="rec rec--bld"><span class="seq">000200</span><span class="mdl" data-label="PREFIX">RB</span><span class="yr" data-label="BUILT BY">Toyo (Japan), Rambouillet</span><span class="bld" data-label="FORMAT">RB plus a consecutive number</span><span class="nte" data-label="EXAMPLES">An owner reads RB841 as the 841st Rambouillet. Another reports numbering through at least 1200.</span><span class="conf conf-LOW" data-label="CONFIDENCE">LOW</span></div>
+          <div class="rec rec--bld"><span class="seq">000300</span><span class="mdl" data-label="PREFIX">A to H, J to M</span><span class="yr" data-label="BUILT BY">Waterford (USA)</span><span class="bld" data-label="FORMAT">Month letter, two-digit year, three-digit number for that month</span><span class="nte" data-label="EXAMPLES">E96058 is the 58th frame of May 1996. J97045 (Sept 1997), K95017 (Oct 1995), L10024 (Nov 2010), M14008 (Dec 2014).</span><span class="conf conf-MED" data-label="CONFIDENCE">MED</span></div>
+          <div class="rec rec--bld"><span class="seq">000400</span><span class="mdl" data-label="PREFIX">M</span><span class="yr" data-label="BUILT BY">Taiwan (maker M)</span><span class="bld" data-label="FORMAT">M, then year, then month, then a sequence number</span><span class="nte" data-label="EXAMPLES">Rivendell's own example is a green frame from November 2025. An owner reads an M serial on a Cheviot as Oct 2018, number 41.</span><span class="conf conf-HIGH" data-label="CONFIDENCE">HIGH</span></div>
+          <div class="rec rec--bld"><span class="seq">000500</span><span class="mdl" data-label="PREFIX">T</span><span class="yr" data-label="BUILT BY">Taiwan (maker T)</span><span class="bld" data-label="FORMAT">Third letter is the year, fourth letter is the month</span><span class="nte" data-label="EXAMPLES">Decoded with a chart on Rivendell's page. Examples there include an August 2023 silver frame.</span><span class="conf conf-HIGH" data-label="CONFIDENCE">HIGH</span></div>
+        </div>
+        <div class="atl-notes">
+          <div class="atl-note">
+            <div class="atl-note-l">MONTH LETTERS:</div>
+            <p class="atl-note-t">Waterford counts A for January and skips I, so J is September, K October, L November and M December. H is August.</p>
+          </div>
+          <div class="atl-note">
+            <div class="atl-note-l">A LEADING M:</div>
+            <p class="atl-note-t">M means December in Waterford's system and the maker on Taiwan frames. The digits that follow tell which: a Waterford serial usually has one letter then five digits, while owners report Taiwan M serials with more digits that read as year and month.</p>
+          </div>
+        </div>
       </section>
 
-      <section class="group report">
+      <section class="group report atl-sec">
         <h2>B. Waterford, in more detail</h2>
-        <div class="rec rec--cmt"><span class="seq">000800</span><span class="cmt">*</span><span class="cmt-t"><b>EARLY FORMAT:</b> From the company's founding in 1993 through early 1995, Waterford used a longer self-describing serial with product, company and factory codes. It then dropped to the month, year and number format above.</span></div>
-        <div class="rec rec--cmt"><span class="seq">000900</span><span class="cmt">*</span><span class="cmt-t"><b>THE GAP:</b> A space may appear between the letter and the digits, from Waterford's stamping machine. Waterford records the number without it.</span></div>
-        <div class="rec rec--cmt"><span class="seq">001000</span><span class="cmt">*</span><span class="cmt-t"><b>RIVENDELL'S OWN RULE:</b> Rivendell has not published how it reads Waterford serials, so this comes from Waterford's system as owners apply it. Several early Rivendells carry Waterford serials, including a 1995 frame stamped K95017.</span></div>
+        <div class="atl-notes">
+          <div class="atl-note">
+            <div class="atl-note-l">EARLY FORMAT:</div>
+            <p class="atl-note-t">From the company's founding in 1993 through early 1995, Waterford used a longer self-describing serial with product, company and factory codes. It then dropped to the month, year and number format above.</p>
+          </div>
+          <div class="atl-note">
+            <div class="atl-note-l">THE GAP:</div>
+            <p class="atl-note-t">A space may appear between the letter and the digits, from Waterford's stamping machine. Waterford records the number without it.</p>
+          </div>
+          <div class="atl-note">
+            <div class="atl-note-l">RIVENDELL'S OWN RULE:</div>
+            <p class="atl-note-t">Rivendell has not published how it reads Waterford serials, so this comes from Waterford's system as owners apply it. Several early Rivendells carry Waterford serials, including a 1995 frame stamped K95017.</p>
+          </div>
+        </div>
       </section>
 
-      <section class="group report">
+      <section class="group report atl-sec">
         <h2>C. A worked example</h2>
-        <div class="rec rec--cmt"><span class="seq">001100</span><span class="cmt">*</span><span class="cmt-t"><b>H12026:</b> Read the Waterford way, H is August, 12 is 2012 and 026 is the 26th frame scheduled that month. It sits on a 61 cm Atlantis reported by this archive's owner. One frame, not confirmed by Rivendell; confidence LOW.</span></div>
+        <div class="atl-notes">
+          <div class="atl-note">
+            <div class="atl-note-l">H12026:</div>
+            <p class="atl-note-t">Read the Waterford way, H is August, 12 is 2012 and 026 is the 26th frame scheduled that month. It sits on a 61 cm Atlantis reported by this archive's owner. One frame, not confirmed by Rivendell; confidence LOW.</p>
+          </div>
+        </div>
       </section>
 
-      <section class="group report">
+      <section class="group report atl-sec">
         <h2>D. Where to look and who to ask</h2>
-        <div class="rec rec--cmt"><span class="seq">001200</span><span class="cmt">*</span><span class="cmt-t"><b>WHERE:</b> Owners report the serial on the underside of the bottom bracket shell. One owner of an early Atlantis found only the name "Rivendell" stamped there and no number.</span></div>
-        <div class="rec rec--cmt"><span class="seq">001300</span><span class="cmt">*</span><span class="cmt-t"><b>GAPS:</b> Rivendell says some older Taiwan frames do not fit either system, and it does not know how to decode MUSA or Japanese frames. For anything these systems do not cover, Rivendell staff are the best people to ask.</span></div>
+        <div class="atl-notes">
+          <div class="atl-note">
+            <div class="atl-note-l">WHERE:</div>
+            <p class="atl-note-t">Owners report the serial on the underside of the bottom bracket shell. One owner of an early Atlantis found only the name "Rivendell" stamped there and no number.</p>
+          </div>
+          <div class="atl-note">
+            <div class="atl-note-l">GAPS:</div>
+            <p class="atl-note-t">Rivendell says some older Taiwan frames do not fit either system, and it does not know how to decode MUSA or Japanese frames. For anything these systems do not cover, Rivendell staff are the best people to ask.</p>
+          </div>
+        </div>
       </section>
 
-      <section class="group report">
+      <section class="group report atl-sec">
         <h2>Sources</h2>
-        <div class="rec rec--cmt"><span class="seq">001400</span><span class="cmt">*</span><span class="cmt-t"><a class="link-text" href="https://www.rivbike.com/blogs/news/how-to-decode-your-rivendells-serial-number" target="_blank" rel="noopener">How to decode your Rivendell's serial number (Rivendell)</a></span></div>
-        <div class="rec rec--cmt"><span class="seq">001500</span><span class="cmt">*</span><span class="cmt-t"><a class="link-text" href="http://www.cyclofiend.com/rbw/gen1/" target="_blank" rel="noopener">RBW: Generation 1 Production Frames (Cyclofiend)</a></span></div>
-        <div class="rec rec--cmt"><span class="seq">001600</span><span class="cmt">*</span><span class="cmt-t"><a class="link-text" href="https://groups.google.com/g/rbw-owners-bunch/c/4URwCmLimN4" target="_blank" rel="noopener">Rivendell Serial number decoding (RBW Owners Bunch)</a></span></div>
-        <div class="rec rec--cmt"><span class="seq">001700</span><span class="cmt">*</span><span class="cmt-t"><a class="link-text" href="https://groups.google.com/g/rbw-owners-bunch/c/GyrRC-vLH_E" target="_blank" rel="noopener">Early Riv Serial numbers? (RBW Owners Bunch)</a></span></div>
-        <div class="rec rec--cmt"><span class="seq">001800</span><span class="cmt">*</span><span class="cmt-t"><a class="link-text" href="https://groups.google.com/g/rbw-owners-bunch/c/ut_A_28C2lI" target="_blank" rel="noopener">Identifying an Atlantis (RBW Owners Bunch)</a></span></div>
-        <div class="rec rec--cmt"><span class="seq">001900</span><span class="cmt">*</span><span class="cmt-t"><a class="link-text" href="https://groups.google.com/g/rbw-owners-bunch/c/93Vc9upFFXU" target="_blank" rel="noopener">Searching for Cheviot info (RBW Owners Bunch)</a></span></div>
-        <div class="rec rec--cmt"><span class="seq">002000</span><span class="cmt">*</span><span class="cmt-t"><a class="link-text" href="https://fleetvelo.com/?p=12302" target="_blank" rel="noopener">Using your serial number: dating your Waterford (Fleet Velo)</a></span></div>
+        <ul class="atl-src">
+          <li><span class="atl-tag atl-tag--rivendell">RIVENDELL</span> <a class="link-text" href="https://www.rivbike.com/blogs/news/how-to-decode-your-rivendells-serial-number" target="_blank" rel="noopener">How to decode your Rivendell's serial number (Rivendell)</a></li>
+          <li><span class="atl-tag atl-tag--cyclofiend">CYCLOFIEND</span> <a class="link-text" href="http://www.cyclofiend.com/rbw/gen1/" target="_blank" rel="noopener">RBW: Generation 1 Production Frames (Cyclofiend)</a></li>
+          <li><span class="atl-tag atl-tag--forum">FORUM</span> <a class="link-text" href="https://groups.google.com/g/rbw-owners-bunch/c/4URwCmLimN4" target="_blank" rel="noopener">Rivendell Serial number decoding (RBW Owners Bunch)</a></li>
+          <li><span class="atl-tag atl-tag--forum">FORUM</span> <a class="link-text" href="https://groups.google.com/g/rbw-owners-bunch/c/GyrRC-vLH_E" target="_blank" rel="noopener">Early Riv Serial numbers? (RBW Owners Bunch)</a></li>
+          <li><span class="atl-tag atl-tag--forum">FORUM</span> <a class="link-text" href="https://groups.google.com/g/rbw-owners-bunch/c/ut_A_28C2lI" target="_blank" rel="noopener">Identifying an Atlantis (RBW Owners Bunch)</a></li>
+          <li><span class="atl-tag atl-tag--forum">FORUM</span> <a class="link-text" href="https://groups.google.com/g/rbw-owners-bunch/c/93Vc9upFFXU" target="_blank" rel="noopener">Searching for Cheviot info (RBW Owners Bunch)</a></li>
+          <li><span class="atl-tag atl-tag--web">WEB</span> <a class="link-text" href="https://fleetvelo.com/?p=12302" target="_blank" rel="noopener">Using your serial number: dating your Waterford (Fleet Velo)</a></li>
+        </ul>
       </section>
 
       <div class="rule" aria-hidden="true">
