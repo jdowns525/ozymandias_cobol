@@ -181,7 +181,7 @@
   var gLabels = el("g", { "class": "cta-labels" }, svg);
   var gTrains = el("g", { "class": "cta-trains" }, svg);
 
-  var segEls = [];
+  var segEls = [], SEG_INFO = {};
   Object.keys(SEGS).forEach(function (k) {
     var sg = SEGS[k], a = P(ll(sg.a)), b = P(ll(sg.b));
     var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
@@ -190,6 +190,7 @@
       return el("line", { stroke: LINES[ln].color, "class": "cta-track" }, gTracks);
     });
     segEls.push({ a: a, b: b, nx: -dy / len, ny: dx / len, bed: bed, strokes: strokes, n: sg.lines.length });
+    SEG_INFO[k] = { from: sg.a, nx: -dy / len, ny: dx / len, lines: sg.lines };
   });
 
   // line ends get labels even when zoomed out
@@ -251,6 +252,50 @@
     lastScale = s;
   }
 
+
+  /* ---- Keep trains on their line ---------------------------------------------
+     CTA reports real GPS positions on curved track; the map draws straight lines
+     between stations. Each train is snapped to the nearest point on its own
+     line, and moves along that line between updates. */
+  var LPATH = {};
+  Object.keys(NET.lines).forEach(function (k) {
+    var seq = NET.lines[k], pts = seq.map(function (id) { return P(ll(id)); }), cum = [0];
+    for (var i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    LPATH[k] = { rt: lineKey(k), seq: seq, pts: pts, cum: cum, len: cum[cum.length - 1] };
+  });
+  function snap(rt, lat, lon) {
+    var q = P([lat, lon]), best = null;
+    Object.keys(LPATH).forEach(function (k) {
+      var L = LPATH[k];
+      if (L.rt !== rt) return;
+      for (var i = 1; i < L.pts.length; i++) {
+        var a = L.pts[i - 1], b = L.pts[i], dx = b[0] - a[0], dy = b[1] - a[1];
+        var l2 = dx * dx + dy * dy || 1;
+        var t = Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / l2));
+        var x = a[0] + dx * t, y = a[1] + dy * t, d = (x - q[0]) * (x - q[0]) + (y - q[1]) * (y - q[1]);
+        if (!best || d < best.d) best = { d: d, k: k, s: L.cum[i - 1] + Math.sqrt(l2) * t };
+      }
+    });
+    return best;  // null if the line is unknown
+  }
+  // point on line k at distance s, nudged onto this line's own colored stroke
+  function pointAt(k, s, scale) {
+    var L = LPATH[k], i = 1;
+    s = Math.max(0, Math.min(L.len, s));
+    while (i < L.cum.length - 1 && L.cum[i] < s) i++;
+    var a = L.pts[i - 1], b = L.pts[i], segLen = (L.cum[i] - L.cum[i - 1]) || 1;
+    var t = (s - L.cum[i - 1]) / segLen;
+    var x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+    var ida = L.seq[i - 1], idb = L.seq[i], key = ida < idb ? ida + "|" + idb : idb + "|" + ida;
+    var info = SEG_INFO[key];
+    if (info && info.lines.length > 1) {
+      var o = (info.lines.indexOf(L.rt) - (info.lines.length - 1) / 2) * 4.5 / scale;
+      x += info.nx * o; y += info.ny * o;
+    }
+    var hd = (Math.atan2(b[0] - a[0], -(b[1] - a[1])) * 180 / Math.PI + 360) % 360;
+    return { x: x, y: y, heading: hd };
+  }
+
   /* ---- Trains layer ------------------------------------------------------- */
   var trainEls = {};
   function drawTrains(list) {
@@ -269,9 +314,19 @@
         el("title", {}, g);
         trainEls[key] = g;
       }
-      var p = P([t.lat, t.lon]);
-      g.setAttribute("transform", "translate(" + p[0].toFixed(2) + " " + p[1].toFixed(2) + ") scale(" + (k / s).toFixed(5) + ")");
-      g.querySelector(".cta-arrow").setAttribute("transform", "rotate(" + (t.heading || 0) + ")");
+      var sn = t.pos || snap(t.rt, t.lat, t.lon);
+      var x, y, heading = t.heading || 0;
+      if (sn) {
+        var pt = pointAt(sn.k, sn.s, s);
+        x = pt.x; y = pt.y;
+        // point the arrow along the track, in the direction the train is heading
+        var diff = Math.abs(((pt.heading - heading) + 540) % 360 - 180);
+        heading = diff <= 90 ? pt.heading : (pt.heading + 180) % 360;
+      } else {
+        var p = P([t.lat, t.lon]); x = p[0]; y = p[1];
+      }
+      g.setAttribute("transform", "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") scale(" + (k / s).toFixed(5) + ")");
+      g.querySelector(".cta-arrow").setAttribute("transform", "rotate(" + heading + ")");
       g.classList.toggle("is-stopped", !!t.stopped);
       g.querySelector("title").textContent = LINES[t.rt].name + " " + t.rn + " · " + destLabel(t.dest) + (t.next ? " · next: " + t.next : "");
     });
@@ -478,10 +533,16 @@
     });
     return out;
   }
+  function ease(now, t0) {
+    var k = Math.min(1, (now - t0) / 2500);
+    return k * k * (3 - 2 * k);
+  }
+  // where a train is drawn right now: sliding along its line from the last
+  // reported spot to the new one (or jumping, if it changed line or went far)
   function currentPos(tw, now) {
-    var k = Math.min(1, (now - tw.t0) / 2500);
-    k = k * k * (3 - 2 * k);
-    return [tw.from[0] + (tw.to[0] - tw.from[0]) * k, tw.from[1] + (tw.to[1] - tw.from[1]) * k];
+    if (!tw.to) return null;
+    if (!tw.from || tw.from.k !== tw.to.k || Math.abs(tw.to.s - tw.from.s) > 300) return tw.to;
+    return { k: tw.to.k, s: tw.from.s + (tw.to.s - tw.from.s) * ease(now, tw.t0) };
   }
   function fetchLive() {
     return fetch(window.CTA_PROXY_URL, { cache: "no-store" })
@@ -490,7 +551,8 @@
         var list = parseCTA(j), now = performance.now();
         list.forEach(function (t) {
           var key = t.rt + "-" + t.rn, prev = tweens[key];
-          tweens[key] = { from: prev ? currentPos(prev, now) : [t.lat, t.lon], to: [t.lat, t.lon], t0: now };
+          var to = snap(t.rt, t.lat, t.lon);
+          tweens[key] = { from: prev ? currentPos(prev, now) : to, to: to, t0: now };
         });
         live = list;
         lastFetch = Date.now();
@@ -585,8 +647,8 @@
       var now = performance.now();
       count = live.length;
       drawTrains(live.map(function (t) {
-        var tw = tweens[t.rt + "-" + t.rn], p = tw ? currentPos(tw, now) : [t.lat, t.lon];
-        return Object.assign({}, t, { lat: p[0], lon: p[1] });
+        var tw = tweens[t.rt + "-" + t.rn];
+        return Object.assign({}, t, { pos: tw ? currentPos(tw, now) : null });
       }));
     }
     requestAnimationFrame(frame);
