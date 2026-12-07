@@ -18,13 +18,14 @@ DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
 
 # Third parties the site actually uses.
 GOATCOUNTER = "https://ozymandias.goatcounter.com"
+CTA_PROXY = "https://cta-loop-proxy.ozymandias-fyi.workers.dev"
 POLICY = {
     "default-src": ["'self'"],
     "script-src": ["'self'", "https://gc.zgo.at"],  # + per-page inline hashes
     "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
     "font-src": ["https://fonts.gstatic.com"],
     "img-src": ["'self'", "data:", GOATCOUNTER],
-    "connect-src": ["'self'", GOATCOUNTER],
+    "connect-src": ["'self'", GOATCOUNTER, CTA_PROXY],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
     "form-action": ["'none'"],
@@ -52,7 +53,7 @@ def policy_for(html):
 
 def apply(path):
     html = path.read_text(encoding="utf-8")
-    html = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", html, flags=re.S)
+    html = re.sub(r"[ \t]*" + re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", html, flags=re.S)
     depth = len(path.relative_to(DOCS).parts) - 1
     prefix = "../" * depth
     block = (
