@@ -4,3 +4,7 @@ compatibility_date = "2026-12-01"
 
 # The CTA key is NOT stored here. Locally it goes in .dev.vars (like a .env);
 # in production run:  npx wrangler secret put CTA_TRAIN_KEY
+
+# Serve on https://cta-loop-proxy.ozymandias-fyi.workers.dev, without extra preview URLs.
+workers_dev = true
+preview_urls = false

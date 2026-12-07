@@ -1,6 +1,4 @@
-/* CTA Loop map settings.
-   After you deploy the Worker in /cta-proxy, paste its address here, e.g.
-   window.CTA_PROXY_URL = "https://cta-loop-proxy.YOUR-NAME.workers.dev/positions";
-   Leave it empty to run the map in demo mode. Never put the CTA API key here:
-   this file is public. */
-window.CTA_PROXY_URL = "";
+/* CTA map settings. This is the address of the Cloudflare Worker in /cta-proxy,
+   which holds the CTA API key. Never put the key itself here: this file is public.
+   Set to "" to run the map in demo mode. */
+window.CTA_PROXY_URL = "https://cta-loop-proxy.ozymandias-fyi.workers.dev/positions";
