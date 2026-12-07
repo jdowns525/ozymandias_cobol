@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars and put your CTA Train Tracker key in it.
+# .dev.vars works like a .env file and is ignored by git, so the key never
+# reaches GitHub or the public site.
+CTA_TRAIN_KEY=paste_your_key_here

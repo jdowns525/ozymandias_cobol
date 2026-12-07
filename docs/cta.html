@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- security:start -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://ozymandias.goatcounter.com; connect-src 'self' https://ozymandias.goatcounter.com https://*.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script src="js/guard.js"></script>
+    <!-- security:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ozymandias — CTA Loop Live</title>
+    <meta name="description" content="Live map of CTA L trains moving around the Chicago Loop and stopping at its stations." />
+    <link rel="icon" href="pokeball.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/my_style.css" />
+  </head>
+
+  <body class="is-scrolling">
+    <main class="terminal terminal--wide">
+      <div class="status">
+        <span class="binary">CTA-L / LIVE</span>
+        <span class="clock" id="clock">--:--:--</span>
+      </div>
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────
+      </div>
+
+      <p class="back"><a class="link-text" href="index.html">&lt;= MAIN MENU</a></p>
+
+      <h1 class="masthead">CTA LOOP</h1>
+      <p class="strapline">L trains moving around the Chicago Loop and stopping at its stations, as they run. Zoom out to follow every line across the city.</p>
+
+      <p class="cta-feed" id="cta-feed"><span class="cta-dot"></span> <span id="cta-mode">CONNECTING</span> <span class="cta-feed-t" id="cta-updated"></span></p>
+
+      <div class="cta-wrap">
+        <section class="group report atl-sec cta-map-sec">
+          <h2>Map</h2>
+          <div class="cta-map">
+            <svg id="cta-svg" role="img" aria-label="Zoomable map of the CTA L system and the trains on it, opening on the Chicago Loop"></svg>
+            <div class="cta-ctrl" role="group" aria-label="Map view">
+              <button type="button" id="cta-zin" aria-label="Zoom in">+</button>
+              <button type="button" id="cta-zout" aria-label="Zoom out">−</button>
+              <button type="button" id="cta-vloop">LOOP</button>
+              <button type="button" id="cta-vall">ALL LINES</button>
+            </div>
+          </div>
+          <ul class="cta-legend" id="cta-legend"></ul>
+        </section>
+
+        <section class="group report atl-sec cta-board-sec">
+          <h2>Stations</h2>
+          <div class="cta-board" id="cta-board"></div>
+        </section>
+      </div>
+
+      <section class="group report atl-sec">
+        <h2>How to read this</h2>
+        <div class="atl-notes">
+          <div class="atl-note">
+            <div class="atl-note-l">TRAINS:</div>
+            <p class="atl-note-t">Each dot is a train, in its line's color. A pulsing dot is stopped at, or pulling into, a station.</p>
+          </div>
+          <div class="atl-note">
+            <div class="atl-note-l">ZOOM:</div>
+            <p class="atl-note-t">Scroll or pinch to zoom, drag to move around, or use the buttons. LOOP jumps back downtown; ALL LINES shows the whole system. Tap a station to see the trains heading to it.</p>
+          </div>
+          <div class="atl-note">
+            <div class="atl-note-l">TIMING:</div>
+            <p class="atl-note-t">CTA reports positions about once a minute, so trains move in short jumps. The page checks for new positions every 20 seconds.</p>
+          </div>
+          <div class="atl-note">
+            <div class="atl-note-l">DEMO MODE:</div>
+            <p class="atl-note-t">When the live feed is not connected, the map runs a simulation so you can see how it works. Simulated trains are not real.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="rule" aria-hidden="true">
+        ────────────────────────────────────────────────────────────────
+      </div>
+      <p class="credit">Data provided by Chicago Transit Authority. This site is not affiliated with or endorsed by the CTA. Train positions are estimates and may be late or missing; check <a class="link-text" href="https://www.transitchicago.com/traintracker/" target="_blank" rel="noopener">CTA Train Tracker</a> before you travel.</p>
+      <p class="credit">Station locations: ChicagoCityscape gis-data (public domain). Track lines on the map are drawn straight between stations, so they are approximate.</p>
+      <p class="credit">&copy; Ozymandias 2026</p>
+      <p class="keys"><span><b>ESC</b> main menu</span></p>
+    </main>
+
+    <script src="js/system.js"></script>
+    <script src="js/cta-config.js"></script>
+    <script src="js/cta-network.js"></script>
+    <script src="js/cta.js"></script>
+    <script src="js/analytics.js" defer></script>
+    <script src="js/lang.js" defer></script>
+  </body>
+</html>
