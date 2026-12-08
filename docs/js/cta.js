@@ -51,7 +51,9 @@
     pt: { live: "AO VIVO", demo: "DEMO · TRENS SIMULADOS", connecting: "CONECTANDO", error: "FEED INDISPONÍVEL · DEMO", updated: "atualizado há {n} s", trains: "{n} trens circulando", at: "NA PLATAFORMA", arriving: "CHEGANDO", min: "{n} min", none: "Nenhum trem previsto", to: "para", delayed: "ATRASADO", loop: "O LOOP", selected: "ESTAÇÃO ESCOLHIDA", pick: "Toque numa estação do mapa para ver os trens." },
     ja: { live: "ライブ", demo: "デモ · シミュレーション", connecting: "接続中", error: "データ取得不可 · デモ表示", updated: "{n} 秒前に更新", trains: "運行中の列車 {n} 本", at: "停車中", arriving: "まもなく到着", min: "{n} 分", none: "到着予定なし", to: "行き", delayed: "遅延", loop: "ループ", selected: "選択中の駅", pick: "地図上の駅をタップすると列車が表示されます。" },
     ko: { live: "실시간", demo: "데모 · 가상 열차", connecting: "연결 중", error: "데이터 없음 · 데모 표시", updated: "{n}초 전 업데이트", trains: "운행 중인 열차 {n}대", at: "정차 중", arriving: "곧 도착", min: "{n}분", none: "도착 예정 없음", to: "행", delayed: "지연", loop: "루프", selected: "선택한 역", pick: "지도에서 역을 누르면 열차가 표시됩니다." },
-    zh: { live: "实时", demo: "演示 · 模拟列车", connecting: "连接中", error: "数据不可用 · 演示", updated: "{n} 秒前更新", trains: "{n} 列车运行中", at: "停靠中", arriving: "即将到站", min: "{n} 分钟", none: "暂无列车", to: "开往", delayed: "延误", loop: "环线", selected: "已选车站", pick: "点击地图上的车站查看列车。" }
+    zh: { live: "实时", demo: "演示 · 模拟列车", connecting: "连接中", error: "数据不可用 · 演示", updated: "{n} 秒前更新", trains: "{n} 列车运行中", at: "停靠中", arriving: "即将到站", min: "{n} 分钟", none: "暂无列车", to: "开往", delayed: "延误", loop: "环线", selected: "已选车站", pick: "点击地图上的车站查看列车。" },
+    ru: { live: "В ЭФИРЕ", demo: "ДЕМО · СИМУЛЯЦИЯ ПОЕЗДОВ", connecting: "ПОДКЛЮЧЕНИЕ", error: "ДАННЫЕ НЕДОСТУПНЫ · ДЕМО", updated: "обновлено {n} с назад", trains: "поездов в пути: {n}", at: "НА ПЛАТФОРМЕ", arriving: "ПРИБЫВАЕТ", min: "{n} мин", none: "Поездов не ожидается", to: "до", delayed: "ЗАДЕРЖИВАЕТСЯ", loop: "ПЕТЛЯ", selected: "ВЫБРАННАЯ СТАНЦИЯ", pick: "Нажмите на станцию на карте, чтобы увидеть её поезда." },
+    hi: { live: "लाइव", demo: "डेमो · सिमुलेटेड ट्रेनें", connecting: "कनेक्ट हो रहा है", error: "फ़ीड उपलब्ध नहीं · डेमो", updated: "{n} सेकंड पहले अपडेट", trains: "{n} ट्रेनें चल रही हैं", at: "प्लेटफ़ॉर्म पर", arriving: "आ रही है", min: "{n} मिनट", none: "कोई ट्रेन अपेक्षित नहीं", to: "की ओर", delayed: "देरी से", loop: "लूप", selected: "चुना गया स्टेशन", pick: "किसी स्टेशन पर टैप करें, उसकी ट्रेनें दिखेंगी।" },
   };
   // words for when the live feed drops for a moment
   var MORE = {
@@ -63,7 +65,9 @@
     pt: { reconnecting: "RECONECTANDO", last: "última atualização há {n} s", offline: "FEED AO VIVO NÃO CONFIGURADO" },
     ja: { reconnecting: "再接続中", last: "最終更新 {n} 秒前", offline: "ライブデータ未設定" },
     ko: { reconnecting: "다시 연결 중", last: "마지막 업데이트 {n}초 전", offline: "실시간 데이터 미설정" },
-    zh: { reconnecting: "重新连接中", last: "最后更新 {n} 秒前", offline: "实时数据未设置" }
+    zh: { reconnecting: "重新连接中", last: "最后更新 {n} 秒前", offline: "实时数据未设置" },
+    ru: { reconnecting: "ПЕРЕПОДКЛЮЧЕНИЕ", last: "последнее обновление {n} с назад", offline: "ЖИВЫЕ ДАННЫЕ НЕ НАСТРОЕНЫ" },
+    hi: { reconnecting: "फिर से जुड़ रहा है", last: "आख़िरी अपडेट {n} सेकंड पहले", offline: "लाइव फ़ीड सेट नहीं है" },
   };
   Object.keys(MORE).forEach(function (l) { Object.assign(WORDS[l], MORE[l]); });
   function lang() { return (document.documentElement.lang || "en").slice(0, 2); }
@@ -72,7 +76,7 @@
     return n === undefined ? t : t.replace("{n}", n);
   }
   function destLabel(dest) {
-    return lang() === "ja" || lang() === "ko" ? dest + " " + w("to") : w("to") + " " + dest;
+    return lang() === "ja" || lang() === "ko" || lang() === "hi" ? dest + " " + w("to") : w("to") + " " + dest;
   }
 
   /* ---- SVG helpers -------------------------------------------------------- */
