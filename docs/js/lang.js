@@ -18,9 +18,11 @@
     { code: "fr", label: "FRANÇAIS" },
     { code: "es", label: "ESPAÑOL" },
     { code: "pt", label: "PORTUGUÊS" },
+    { code: "ru", label: "РУССКИЙ" },
     { code: "ko", label: "한국어" },
     { code: "ja", label: "日本語" },
-    { code: "zh", label: "中文 (普通话)" }
+    { code: "zh", label: "中文 (普通话)" },
+    { code: "hi", label: "हिन्दी" }
   ];
   var KEY = "ozy-lang";
   var ATTRS = ["placeholder", "aria-label", "title", "data-label"];
